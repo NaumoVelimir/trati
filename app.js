@@ -87,7 +87,7 @@ const T = {
     next: 'next {d}', paused: 'paused', varies: 'amount varies', per_month: '≈ per month',
     rec_empty: 'E.g. rent, English lessons, subscriptions.', rec_title: 'Recurring expense', rec_new: 'New recurring expense',
     next_on: 'Next payment: {d}', confirm_rec_delete: 'Delete recurring “{n}”? Expenses already added stay.',
-    due_pay: 'Enter', due_skip: 'Skip', due_usual: 'usually {v}', due_skipped: 'Skipped, next {d}',
+    due_pay: 'Enter', due_skip: 'Skip', due_edit: 'Edit', due_usual: 'usually {v}', due_skipped: 'Skipped, next {d}',
     cur_VND: 'Dong', cur_RUB: 'Ruble', cur_USD: 'Dollar',
     rates_api: 'rate from {d}', rates_manual: 'rate set manually', rates_default: 'approximate rate — update it',
     rates_info: '{m} ≈ {v} · {s}. Updates automatically once a day.', rates_updated: 'Rates updated',
@@ -145,7 +145,7 @@ const T = {
     next: 'след. {d}', paused: 'на паузе', varies: 'сумма меняется', per_month: '≈ в месяц',
     rec_empty: 'Например: аренда, английский, подписки.', rec_title: 'Регулярная трата', rec_new: 'Новая регулярная трата',
     next_on: 'Следующее списание: {d}', confirm_rec_delete: 'Удалить регулярную трату «{n}»? Уже добавленные траты останутся.',
-    due_pay: 'Внести', due_skip: 'Пропустить', due_usual: 'обычно {v}', due_skipped: 'Пропущено, следующее {d}',
+    due_pay: 'Внести', due_skip: 'Пропустить', due_edit: 'Изменить', due_usual: 'обычно {v}', due_skipped: 'Пропущено, следующее {d}',
     cur_VND: 'Донг', cur_RUB: 'Рубль', cur_USD: 'Доллар',
     rates_api: 'курс от {d}', rates_manual: 'курс задан вручную', rates_default: 'курс приблизительный — обновите',
     rates_info: '{m} ≈ {v} · {s}. Обновляется автоматически раз в день.', rates_updated: 'Курс обновлён',
@@ -409,12 +409,31 @@ function openSheet(id) {
   closeSheet();
   openSheetEl = $(id);
   openSheetEl.classList.remove('hidden');
+  openSheetEl.scrollTop = 0;
   $('#backdrop').classList.remove('hidden');
+  document.documentElement.classList.add('lock');  // страница под шторкой не прокручивается и не перехватывает свайп
+  fitSheet();
 }
 function closeSheet() {
-  if (openSheetEl) openSheetEl.classList.add('hidden');
+  if (openSheetEl) {
+    openSheetEl.classList.add('hidden');
+    openSheetEl.classList.remove('kb');
+    openSheetEl.style.bottom = openSheetEl.style.maxHeight = '';
+  }
   openSheetEl = null;
   $('#backdrop').classList.add('hidden');
+  document.documentElement.classList.remove('lock');
+}
+// Клавиатура iOS не уменьшает окно, а перекрывает его: низ шторки уходил под клавиатуру
+// и до нижних категорий было не докрутить. Поднимаем шторку над клавиатурой по visualViewport.
+function fitSheet() {
+  const sh = openSheetEl, vv = window.visualViewport;
+  if (!sh || !vv) return;
+  const kb = Math.round(document.documentElement.clientHeight - vv.offsetTop - vv.height);
+  const on = kb > 80;
+  sh.classList.toggle('kb', on);
+  sh.style.bottom = on ? kb + 'px' : '';
+  sh.style.maxHeight = on ? Math.round(vv.height - 8) + 'px' : '';
 }
 
 // Свайп вниз закрывает шторку: тянуть можно, когда она прокручена до верха
@@ -435,6 +454,12 @@ function swipeToClose(sh) {
     e.preventDefault();
     sh.style.transform = `translateY(${Math.max(0, dy)}px)`;
   }, { passive: false });
+  // начали листать шторку — убираем клавиатуру, чтобы были видны категории (как в приложениях iOS)
+  sh.addEventListener('touchmove', (e) => {
+    const a = document.activeElement;
+    if (!sh.classList.contains('kb') || !a || !sh.contains(a) || a.contains(e.target)) return;
+    a.blur();
+  }, { passive: true });
   const end = () => {
     if (y0 == null) return;
     y0 = null;
@@ -1033,9 +1058,14 @@ function renderDue() {
       <span class="grow"><div class="t1">${esc(recName(r))}</div><div class="t2">${esc(short(r.next))} · ${esc(t('due_usual', { v: fmt(r.amount, r.currency) }))}</div></span>`);
     const skip = el('button', 'btn', esc(t('due_skip')));
     skip.onclick = async () => { r.next = nextOccurrence(r, r.next); await dbPut('rec', r); renderAll(); toast(t('due_skipped', { d: short(r.next) })); };
+    // «Изменить» — поправить саму регулярную трату (новая цена аренды и т.п.), потом «Внести»
+    const edit = el('button', 'btn', esc(t('due_edit')));
+    edit.onclick = () => openRecSheet(r);
     const pay = el('button', 'btn primary', esc(t('due_pay')));
     pay.onclick = () => openTxSheet(null, { amount: r.amount, currency: r.currency, categoryId: r.categoryId, note: r.name || '', date: r.next, recId: r.id });
-    li.append(skip, pay);
+    const acts = el('div', 'due-acts');
+    acts.append(skip, edit, pay);
+    li.append(acts);
     ul.append(li);
   }
 }
@@ -1520,6 +1550,8 @@ function bind() {
   $('#backdrop').onclick = closeSheet;
   document.querySelectorAll('.sheet-x').forEach((b) => (b.onclick = closeSheet));
   document.querySelectorAll('.sheet').forEach(swipeToClose);
+  window.visualViewport?.addEventListener('resize', fitSheet);
+  window.visualViewport?.addEventListener('scroll', fitSheet);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
   document.querySelectorAll('.tabbar button').forEach((b) => (b.onclick = () => switchTab(b.dataset.tab)));
 

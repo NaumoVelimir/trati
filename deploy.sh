@@ -1,7 +1,10 @@
 #!/bin/bash
 # Выкладка приложения на сайт.
-#   ./deploy.sh "Что изменилось"   поднять версию, закоммитить, отправить, дождаться обновления сайта
-#   ./deploy.sh --check            только сравнить сайт с локальными файлами
+#   ./deploy.sh "Что изменилось" app.js styles.css   поднять версию, закоммитить названные файлы,
+#                                                    отправить, дождаться обновления сайта
+#   ./deploy.sh --check                              только сравнить сайт с локальными файлами
+# В папке могут одновременно работать несколько сессий. Поэтому файлы называются явно, а если изменено
+# что-то ещё, скрипт останавливается: иначе на сайт уходят чужие незаконченные правки.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -34,17 +37,26 @@ check() {
 
 [ "${1:-}" = "--check" ] && { check 0; exit; }
 MSG="${1:-}"
-[ -n "$MSG" ] || stop 'нужно описание: ./deploy.sh "Что изменилось"'
+[ -n "$MSG" ] || stop 'нужно описание и файлы: ./deploy.sh "Что изменилось" app.js styles.css'
+shift
 [ "$(git branch --show-current)" = main ] || stop "ветка не main"
 
-# Репозиторий публичный: новые файлы сами не добавляются, чтобы не утекло личное
-NEW=$(git ls-files --others --exclude-standard)
-[ -z "$NEW" ] || stop "есть новые файлы, добавь нужные через git add, лишние убери: $(echo $NEW)"
+# Всё изменённое и новое должно быть названо; sw.js скрипт меняет сам, но чужую правку в нём тоже покажет
+EXTRA=""
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  for a in "$@"; do [ "$a" = "$f" ] && continue 2; done
+  EXTRA="$EXTRA $f"
+done <<< "$(git diff --name-only HEAD; git ls-files --others --exclude-standard)"
+[ -z "$EXTRA" ] || stop "изменены файлы, которых нет в команде:$EXTRA. Посмотри git diff: твои назови в команде, чужие не трогай"
+for a in "$@"; do [ -f "$a" ] || stop "нет файла $a"; done
 
 git fetch -q origin main
 [ "$(git rev-list --count HEAD..origin/main)" = 0 ] || stop "на GitHub есть коммиты, которых нет здесь: сначала git pull --ff-only"
 
-if ! git diff --quiet HEAD; then
+if [ $# -gt 0 ]; then
+  git add -- "$@"
+  git diff --cached --quiet && stop "в названных файлах нет изменений"
   if command -v node >/dev/null; then
     for f in app.js sw.js; do node --check "$f" || stop "ошибка в $f"; done
   fi
@@ -56,7 +68,7 @@ if ! git diff --quiet HEAD; then
       sed -i '' "s/^const VERSION = 'v[0-9]*';/const VERSION = 'v$((OLD + 1))';/" sw.js
     fi
   fi
-  git add -u
+  git add -- sw.js
   git commit -q -m "$MSG"
 elif [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then
   stop "выкладывать нечего, изменений нет"

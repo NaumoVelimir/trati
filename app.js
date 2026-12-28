@@ -521,7 +521,17 @@ function applyI18n() {
 
 /* ============================== Обзор ============================== */
 
-function txInRange([a, b]) { return S.tx.filter((x) => x.date >= a && x.date <= b && !(S.settings.hideRec && x.recId)); }
+// Регулярная ли трата. Привязка recId есть только у трат, внесённых через правило, поэтому импортированные
+// и введённые вручную узнаём так же, как подбор из истории: аренда — всегда, английский — если есть правило,
+// остальное — по совпадению комментария с названием правила в той же категории.
+function isRecurring(x) {
+  if (x.recId) return true;
+  const key = catById(x.categoryId)?.key;
+  if (key === 'rent') return true;
+  const note = (x.note || '').trim().toLowerCase();
+  return S.rec.some((r) => r.categoryId === x.categoryId && (key === 'english' || (note && note === recName(r).trim().toLowerCase())));
+}
+function txInRange([a, b]) { return S.tx.filter((x) => x.date >= a && x.date <= b && !(S.settings.hideRec && isRecurring(x))); }
 function sumBy(list, cur) {
   const m = new Map();
   let total = 0;
@@ -579,7 +589,7 @@ function renderMain() {
   renderCats(cats, total, prev, cur, colors);
   $('#clear-filter').classList.toggle('hidden', !S.catFilter);
   const rt = $('#rec-toggle');
-  rt.classList.toggle('hidden', !S.tx.some((x) => x.recId));
+  rt.classList.toggle('hidden', !S.tx.some(isRecurring));
   rt.querySelector('span').textContent = S.settings.hideRec ? t('rec_show') : t('rec_hide');
 
   // пока трат нет совсем, пустые блоки не показываем
@@ -833,7 +843,7 @@ function renderTxList(list, cur, colors) {
       box.append(group);
     }
     const cat = catById(x.categoryId);
-    const sub = [x.note ? catName(cat) : '', x.recId ? t('recurring_tag') : ''].filter(Boolean).join(' · ');
+    const sub = [x.note ? catName(cat) : '', isRecurring(x) ? t('recurring_tag') : ''].filter(Boolean).join(' · ');
     const row = el('button', 'tx-row', `
       <span class="station" style="--c:${colors.get(x.categoryId)}">${esc(cat?.emoji || '❓')}</span>
       <span class="grow"><span class="t1">${esc(x.note || catName(cat))}</span>${sub ? `<span class="t2">${esc(sub)}</span>` : ''}</span>
@@ -1391,7 +1401,7 @@ function buildCsv(list) {
   const rows = [...list].sort((a, b) => a.date.localeCompare(b.date)).map((x) => [
     x.date, wd[parse(x.date).getDay()], x.amount, x.currency,
     Math.round(txIn(x, 'VND')), round(txIn(x, 'RUB'), 2), round(txIn(x, 'USD'), 2),
-    catName(catById(x.categoryId)), x.note || '', x.recId ? 'yes' : '',
+    catName(catById(x.categoryId)), x.note || '', isRecurring(x) ? 'yes' : '',
   ].map(csvCell).join(','));
   return '﻿' + [head.join(','), ...rows].join('\n');
 }

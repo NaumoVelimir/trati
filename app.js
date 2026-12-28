@@ -79,7 +79,7 @@ const T = {
     cancel: 'Cancel', add_selected: 'Add selected', import_title: 'Import from Money Manager', import: 'Import',
     more_cats: '{n} more',
     spent: 'Spent', prev_total: 'Previous period: {v}', no_expenses_period: 'No expenses in this period', new_cat: 'new',
-    no_category: 'No category', rec_hide: 'Hide recurring', rec_show: 'Recurring hidden — show',
+    no_category: 'No category', rec_hide: 'Hide recurring', rec_show: 'Recurring hidden — show', rec_hidden_n: ['{n} recurring hidden, {v}', '{n} recurring hidden, {v}'], show: 'Show',
     by_days: 'By day', by_weeks: 'By week', by_months: 'By month', by_years: 'By year',
     avg_day: 'avg {v} per day', avg_week: 'avg {v} per week', avg_month: 'avg {v} per month', avg_year: 'avg {v} per year',
     transactions: 'Transactions', empty_tx: 'Nothing yet. Tap "+ Expense" to add the first one.', show_more: 'Show more ({n})', fold_open: 'Show all · {n}', fold_close: 'Collapse',
@@ -142,7 +142,7 @@ const T = {
     cancel: 'Отмена', add_selected: 'Добавить выбранные', import_title: 'Импорт из Money Manager', import: 'Импортировать',
     more_cats: 'Ещё {n} кат.',
     spent: 'Потрачено', prev_total: 'В предыдущем периоде: {v}', no_expenses_period: 'Трат за этот период нет', new_cat: 'новое',
-    no_category: 'Без категории', rec_hide: 'Скрыть регулярные траты', rec_show: 'Регулярные траты скрыты — показать',
+    no_category: 'Без категории', rec_hide: 'Скрыть регулярные траты', rec_show: 'Регулярные траты скрыты — показать', rec_hidden_n: ['Скрыта {n} регулярная на {v}', 'Скрыты {n} регулярные на {v}', 'Скрыто {n} регулярных на {v}'], show: 'Показать',
     by_days: 'По дням', by_weeks: 'По неделям', by_months: 'По месяцам', by_years: 'По годам',
     avg_day: 'в среднем {v} в день', avg_week: 'в среднем {v} в нед.', avg_month: 'в среднем {v} в мес.', avg_year: 'в среднем {v} в год',
     transactions: 'Операции', empty_tx: 'Пока пусто. Нажмите "+ Трата" и запишите первую.', show_more: 'Показать ещё ({n})', fold_open: 'Показать все · {n}', fold_close: 'Свернуть',
@@ -521,16 +521,21 @@ function applyI18n() {
 
 /* ============================== Обзор ============================== */
 
-// Регулярная ли трата. Привязка recId есть только у трат, внесённых через правило, поэтому импортированные
-// и введённые вручную узнаём так же, как подбор из истории: аренда — всегда, английский — если есть правило,
-// остальное — по совпадению комментария с названием правила в той же категории.
-function isRecurring(x) {
-  if (x.recId) return true;
-  const key = catById(x.categoryId)?.key;
-  if (key === 'rent') return true;
+// Правило регулярной траты. Привязка recId есть только у трат, внесённых через правило, поэтому импортированные
+// и введённые вручную узнаём по комментарию, равному названию правила в той же категории,
+// а аренду и английский — по самой категории: вся она считается одним платежом.
+function ruleFor(x) {
+  const linked = x.recId && S.rec.find((r) => r.id === x.recId);
+  if (linked) return linked;
+  const inCat = S.rec.filter((r) => r.categoryId === x.categoryId);
   const note = (x.note || '').trim().toLowerCase();
-  return S.rec.some((r) => r.categoryId === x.categoryId && (key === 'english' || (note && note === recName(r).trim().toLowerCase())));
+  // постоянная сумма должна совпадать (±10%), иначе регулярный «Grab» пометил бы каждую поездку
+  const near = (r) => r.variable || Math.abs(conv(x.amount, x.currency, r.currency) / r.amount - 1) <= 0.1;
+  return (note && inCat.find((r) => recName(r).trim().toLowerCase() === note && near(r)))
+    || (['rent', 'english'].includes(catById(x.categoryId)?.key) ? inCat[0] : undefined);
 }
+// Аренда регулярная всегда, даже без правила. Трата с recId остаётся регулярной и после удаления правила.
+const isRecurring = (x) => !!(x.recId || catById(x.categoryId)?.key === 'rent' || ruleFor(x));
 function txInRange([a, b]) { return S.tx.filter((x) => x.date >= a && x.date <= b && !(S.settings.hideRec && isRecurring(x))); }
 function sumBy(list, cur) {
   const m = new Map();
@@ -830,6 +835,11 @@ function renderTxList(list, cur, colors) {
   items = [...items].sort((a, b) => (b.date + (b.createdAt || '')).localeCompare(a.date + (a.createdAt || '')));
   const fc = S.catFilter && catById(S.catFilter);
   $('#tx-title').textContent = fc ? `${fc.emoji} ${catName(fc)}` : t('transactions');
+  // регулярные скрыты — в истории остаётся строка, сколько их и на какую сумму
+  const [from, to] = currentRange();
+  const off = S.settings.hideRec ? S.tx.filter((x) => x.date >= from && x.date <= to && (!S.catFilter || x.categoryId === S.catFilter) && isRecurring(x)) : [];
+  $('#tx-hidden').classList.toggle('hidden', !off.length);
+  $('#tx-hidden .txt').textContent = tn('rec_hidden_n', off.length, { v: fmt(sumBy(off, cur).total, cur, { dec: 0 }) });
   if (!items.length) { box.append(el('div', 'empty', esc(t('empty_tx')))); applyFold('tx', '.tx-row', 0); return; }
   const shown = items.slice(0, S.txLimit);
   let group, groupDate;
@@ -843,10 +853,12 @@ function renderTxList(list, cur, colors) {
       box.append(group);
     }
     const cat = catById(x.categoryId);
-    const sub = [x.note ? catName(cat) : '', isRecurring(x) ? t('recurring_tag') : ''].filter(Boolean).join(' · ');
+    const rec = isRecurring(x), rule = rec && ruleFor(x);
+    const sub = (rec ? `<span class="rec"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>${esc(rule ? unitText(rule) : t('recurring_tag'))}</span>` : '')
+      + (x.note ? (rec ? ' · ' : '') + esc(catName(cat)) : '');
     const row = el('button', 'tx-row', `
       <span class="station" style="--c:${colors.get(x.categoryId)}">${esc(cat?.emoji || '❓')}</span>
-      <span class="grow"><span class="t1">${esc(x.note || catName(cat))}</span>${sub ? `<span class="t2">${esc(sub)}</span>` : ''}</span>
+      <span class="grow"><span class="t1">${esc(x.note || catName(cat))}</span>${sub ? `<span class="t2">${sub}</span>` : ''}</span>
       <span class="right">${esc(fmt(x.amount, x.currency))}${x.currency !== cur ? `<span class="t2">≈ ${esc(fmt(txIn(x, cur), cur, { dec: txIn(x, cur) >= 100 ? 0 : undefined }))}</span>` : ''}</span>`);
     row.onclick = () => openTxSheet(x);
     group.append(row);
@@ -1005,7 +1017,7 @@ function updateAmountHint() {
   h.textContent = '≈ ' + others.map((o) => { const c = conv(v, cur, o); return fmt(c, o, { dec: c >= 100 ? 0 : undefined }); }).join(' · ');
 }
 // Повтор: у новой или обычной траты — переключатель, у уже регулярной — ссылка на её правило.
-const linkedRule = () => S.rec.find((r) => r.id === (txEdit?.recId || txState.recId));
+const linkedRule = () => (txEdit ? ruleFor(txEdit) : S.rec.find((r) => r.id === txState.recId));
 function nextMonthly(date) {
   const day = parse(date).getDate();
   let next = addMonths(date, 1, day);
@@ -1669,7 +1681,7 @@ function bind() {
   $('#range-to').onchange = (e) => { if (e.target.value) { S.to = e.target.value; if (S.from > S.to) S.from = S.to; rerender(); } };
   $('#tx-fold-btn').onclick = () => toggleFold('tx');
   $('#clear-filter').onclick = () => { S.catFilter = null; rerender(); };
-  $('#rec-toggle').onclick = async () => { S.settings.hideRec = !S.settings.hideRec; await saveSettings(); rerender(); };
+  $('#rec-toggle').onclick = $('#tx-hidden').onclick = async () => { S.settings.hideRec = !S.settings.hideRec; await saveSettings(); rerender(); };
   // сумма из кольца ушла за шапку — показываем её в самой шапке
   new IntersectionObserver(([e]) => $('#tab-main').classList.toggle('scrolled', !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: '-116px 0px 0px' }).observe($('#total'));
   // шторка стоит над экранной клавиатурой: iOS не меняет высоту страницы, когда клавиатура открыта

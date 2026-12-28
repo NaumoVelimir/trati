@@ -236,6 +236,7 @@ details[open] summary .chev { transform: rotate(90deg); }
   padding: 0 var(--pad) calc(16px + var(--safe-b)); display: flex; flex-direction: column; gap: 12px; animation: up .28s var(--ease);
 }
 .kb .sheet { --safe-b: 0px; }
+.kb.locked #app { visibility: hidden; }  /* иначе страница просвечивает между шторкой и клавиатурой iOS */
 .sheet > * { flex: none; }
 @keyframes up { from { transform: translateY(48px); } }
 .sheet-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; }

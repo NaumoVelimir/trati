@@ -440,10 +440,11 @@ function pick(container, on) {
 }
 const curItems = () => CUR_ORDER.map((c) => [c, `${CUR[c].sym} ${c}`]);
 
-let openSheetEl = null, sheetReturn = null;
+let openSheetEl = null, sheetReturn = null, sheetY = 0;
 function openSheet(id) {
   closeSheet();
   sheetReturn = document.activeElement;
+  sheetY = window.scrollY;
   openSheetEl = $(id);
   openSheetEl.classList.remove('hidden');
   openSheetEl.scrollTop = 0;
@@ -459,6 +460,7 @@ function closeSheet() {
   openSheetEl = null;
   $('#backdrop').classList.add('hidden');
   document.documentElement.classList.remove('locked');
+  window.scrollTo(0, sheetY);  // iOS могла увести страницу под шторкой, пока открывала клавиатуру
   $('#app').inert = false;
   if (sheetReturn?.isConnected) sheetReturn.focus({ preventScroll: true });
   sheetReturn = null;
@@ -471,6 +473,15 @@ function dismissSheet() {
   document.activeElement?.blur();
   closeSheet();
   if (draft) toast(t('draft_closed'), t('draft_back'), () => openTxSheet(null, draft));
+}
+
+// Клавиатура открылась и сжала шторку: поле, в которое печатают, не должно остаться под кнопкой "Сохранить"
+function showField() {
+  const sh = openSheetEl, a = document.activeElement;
+  if (!sh || !a?.matches('input, textarea') || !sh.contains(a)) return;
+  const r = a.getBoundingClientRect(), q = sh.getBoundingClientRect();
+  const room = q.height - (sh.querySelector('.sticky-actions')?.offsetHeight || 0);
+  if (r.top < q.top + 8 || r.bottom > q.top + room - 8) sh.scrollTop += r.top - q.top - (room - r.height) / 2;
 }
 
 // Свайп вниз закрывает шторку: тянуть можно, когда она прокручена до верха
@@ -642,6 +653,8 @@ function viewColors(cats) {
 function setFilter(id) { S.catFilter = S.catFilter === id ? null : id; S.txLimit = 60; rerender(); }
 function arcPath(cx, cy, r0, r1, a0, a1) {
   const p = (r, a) => `${(cx + r * Math.sin(a)).toFixed(2)} ${(cy - r * Math.cos(a)).toFixed(2)}`;
+  // полный круг одной дугой не нарисовать: её начало и конец совпадают, поэтому две половины
+  if (a1 - a0 > Math.PI * 2 - 0.01) return arcPath(cx, cy, r0, r1, a0, a0 + Math.PI) + arcPath(cx, cy, r0, r1, a0 + Math.PI, a0 + Math.PI * 2);
   const large = a1 - a0 > Math.PI ? 1 : 0;
   return `M${p(r1, a0)}A${r1} ${r1} 0 ${large} 1 ${p(r1, a1)}L${p(r0, a1)}A${r0} ${r0} 0 ${large} 0 ${p(r0, a0)}Z`;
 }
@@ -659,7 +672,7 @@ function renderDonut(cats, total, cur, colors) {
   let a = 0;
   for (const s of segs) {
     const sweep = (s.v / total) * Math.PI * 2;
-    const a1 = segs.length > 1 ? Math.max(a + gap / 2 + 0.004, a + sweep - gap / 2) : Math.PI * 1.99999;
+    const a1 = segs.length > 1 ? Math.max(a + gap / 2 + 0.004, a + sweep - gap / 2) : Math.PI * 2;
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     const mid = a + sweep / 2, r = (R0 + R1) / 2;
     // эмодзи прямо на крупных сегментах: категорию видно без сверки цветов
@@ -1686,13 +1699,20 @@ function bind() {
   new IntersectionObserver(([e]) => $('#tab-main').classList.toggle('scrolled', !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: '-116px 0px 0px' }).observe($('#total'));
   // шторка стоит над экранной клавиатурой: iOS не меняет высоту страницы, когда клавиатура открыта
   const vv = window.visualViewport;
+  let fullW = 0, fullH = 0, shownH = 0;
   const fit = () => {
     const root = document.documentElement;
-    const kb = Math.round(root.clientHeight - vv.height - vv.offsetTop);
-    const on = kb > 80 && vv.scale <= 1.01;
+    // новые iOS сами сжимают страницу под клавиатуру, старые перекрывают её: сравниваем с высотой без клавиатуры
+    if (root.clientWidth !== fullW) { fullW = root.clientWidth; fullH = 0; }
+    fullH = Math.max(fullH, root.clientHeight, vv.height);
+    const typing = document.activeElement?.matches('input, textarea');
+    const on = !!typing && fullH - vv.height > 80 && vv.scale <= 1.01;
+    const kb = Math.max(0, Math.round(root.clientHeight - vv.height - vv.offsetTop));
     root.classList.toggle('kb', on);
     root.style.setProperty('--kb', on ? `${kb}px` : '0px');
     root.style.setProperty('--vh', on ? `${Math.round(vv.height)}px` : '100dvh');
+    if (on && vv.height !== shownH) showField();
+    shownH = on ? vv.height : 0;
   };
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit(); }
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderMain, 150); });

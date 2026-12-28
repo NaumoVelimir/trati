@@ -52,43 +52,48 @@ const DEFAULT_SETTINGS = {
 
 const T = {
   en: {
-    app_name: 'Expenses', period: 'Period', p_day: 'Day', p_week: 'Week', p_month: 'Month', p_year: 'Year', p_custom: 'Range',
+    tab_rec: 'Recurring', new_tx: 'New expense', edit_tx: 'Expense', to_current: 'To current', add_short: 'Expense',
+    repeat: 'Repeat every month', repeat_hint: 'Counted now, the next one is added on {d}', repeat_linked: '{u} · next {d}',
+    repeat_paused: 'Recurring, paused', added_monthly: 'Added. Next on {d}', draft_closed: 'Expense not saved', draft_back: 'Continue',
+    need_amount: 'Enter an amount', need_name: 'Enter a name', less_than: '{p}% less than {w}', more_than: '{p}% more than {w}', same_as: 'same as {w}',
+    ref_day: 'the day before', ref_week: 'last week', ref_month: 'last month', ref_year: 'last year', ref_custom: 'the previous period', ref_same: '{w} by this day',
+    manage_cats: '{n} categories', rec_none_title: 'No recurring expenses yet',
+    rec_empty_long: 'Turn on "Repeat every month" when you add an expense, and it will appear here.', per_month_long: 'a month on average',
+    app_name: 'Expenses', period: 'Period', p_day: 'Day', p_week: 'Week', p_month: 'Month', p_year: 'Year', p_custom: 'Dates',
     prev_period: 'Previous period', next_period: 'Next period', report_currency: 'Report currency', from: 'From', to: 'To',
-    due_title: 'Time to pay', by_category: 'By category', clear_filter: 'Clear filter', converter: 'Converter',
-    cheat_sheet: 'Cheat sheet', more: 'More', overview: 'Overview', language: 'Language', recurring: 'Recurring', add: '+ Add',
+    due_title: 'Time to pay', by_category: 'By category', clear_filter: 'Clear filter',
+    more: 'More', overview: 'Overview', language: 'Language', recurring: 'Recurring', add: 'Add',
     recurring_hint: 'Fixed amounts are added automatically on their day. For amounts that change (rent with utilities) the app reminds you and you enter the amount.',
-    rec_find: 'Find recurring in history', categories: 'Categories', currencies: 'Currencies and rates',
+    rec_find: 'Find in history', currencies: 'Currencies and rates',
     default_input_cur: 'Default input currency', refresh_rates: 'Update rates', export_title: 'Export for analysis',
     export_hint: 'CSV with all expenses for the period. Send it to your Mac (AirDrop or Telegram) and put it into the exports folder.',
     exp_14: 'Last 14 days', exp_period: 'Period selected on Overview', exp_all: 'All expenses',
     backup_title: 'Backup and import', backup_hint: 'Data is stored only on this device. Make a backup at least once a month.',
     backup_save: 'Save backup (JSON)', backup_restore: 'Restore from backup', import_mm: 'Import from Money Manager (Excel/CSV)',
     wipe: 'Delete all data', add_expense: 'Add expense', amount: 'Amount', today: 'Today', yesterday: 'Yesterday', date: 'Date',
-    note_ph: 'Comment (optional)', tap_category: 'Pick a category, then Save', close: 'Close', delete: 'Delete', save: 'Save', icon: 'Icon',
+    note_ph: 'Comment (optional)', close: 'Close', delete: 'Delete', save: 'Save', icon: 'Icon',
     name: 'Name', cat_delete: 'Delete category', rec_name_ph: 'Name (e.g. Rent)',
     rec_variable: 'Amount changes — remind me instead of adding', category: 'Category', every: 'Every', interval: 'Interval',
     unit_month: 'month(s)', unit_week: 'week(s)', unit_year: 'year(s)', rec_next: 'Next payment', active: 'Active',
     rec_found: 'Recurring payments found', rec_found_hint: 'Tick the ones that are still active. Amount and day can be changed later.',
     cancel: 'Cancel', add_selected: 'Add selected', import_title: 'Import from Money Manager', import: 'Import',
-    spent: 'Spent', of_total: '{p}% of {t}', more_cats: '{n} more',
-    vs_day: 'vs yesterday', vs_week: 'vs last week', vs_month: 'vs last month', vs_year: 'vs last year', vs_custom: 'vs previous period',
-    was: 'was {v}', prev_total: 'Previous period: {v}', no_expenses_period: 'No expenses in this period', new_cat: 'new',
-    no_category: 'No category', rec_hide: '🔁 Hide recurring', rec_show: '🔁 Recurring hidden — show',
+    more_cats: '{n} more',
+    spent: 'Spent', prev_total: 'Previous period: {v}', no_expenses_period: 'No expenses in this period', new_cat: 'new',
+    no_category: 'No category', rec_hide: 'Hide recurring', rec_show: 'Recurring hidden — show',
     by_days: 'By day', by_weeks: 'By week', by_months: 'By month', by_years: 'By year',
     avg_day: 'avg {v} per day', avg_week: 'avg {v} per week', avg_month: 'avg {v} per month', avg_year: 'avg {v} per year',
-    transactions: 'Transactions', empty_tx: 'Nothing yet. Tap “+” to add an expense.', show_more: 'Show more ({n})', fold_open: 'Show all · {n}', fold_close: 'Collapse',
-    recurring_tag: '🔁 recurring', choose_cat: 'Choose a category', undo: 'Undo', restore_btn: 'Restore', saved: 'Saved',
+    transactions: 'Transactions', empty_tx: 'Nothing yet. Tap "+ Expense" to add the first one.', show_more: 'Show more ({n})', fold_open: 'Show all · {n}', fold_close: 'Collapse',
+    recurring_tag: 'recurring', choose_cat: 'Choose a category', undo: 'Undo', restore_btn: 'Restore', saved: 'Saved',
     deleted: 'Expense deleted', expenses_n: ['{n} expense', '{n} expenses'], archived: 'archived', cat_new: 'New category',
     cat_title: 'Category', archive: 'Archive', unarchive: 'Unarchive', cat_archived: 'Category archived — old expenses are kept',
-    cat_unarchived: 'Category is active again', confirm_cat_delete: 'Delete category “{n}”?',
+    cat_unarchived: 'Category is active again', confirm_cat_delete: 'Delete category "{n}"?',
     rec_added: ['{n} recurring expense added', '{n} recurring expenses added'],
     every_month: 'every month', every_week: 'every week', every_year: 'every year',
     every_n_month: 'every {n} months', every_n_week: 'every {n} weeks', every_n_year: 'every {n} years',
-    next: 'next {d}', paused: 'paused', varies: 'amount varies', per_month: '≈ per month',
-    rec_empty: 'E.g. rent, English lessons, subscriptions.', rec_title: 'Recurring expense', rec_new: 'New recurring expense',
-    next_on: 'Next payment: {d}', confirm_rec_delete: 'Delete recurring “{n}”? Expenses already added stay.',
+    next: 'next {d}', paused: 'paused', varies: 'amount varies',
+    rec_title: 'Recurring expense', rec_new: 'New recurring expense',
+    next_on: 'Next payment: {d}', confirm_rec_delete: 'Delete recurring "{n}"? Expenses already added stay.',
     due_pay: 'Enter', due_skip: 'Skip', due_edit: 'Edit', due_usual: 'usually {v}', due_skipped: 'Skipped, next {d}',
-    cur_VND: 'Dong', cur_RUB: 'Ruble', cur_USD: 'Dollar',
     rates_api: 'rate from {d}', rates_manual: 'rate set manually', rates_default: 'approximate rate — update it',
     rates_info: '{m} ≈ {v} · {s}. Updates automatically once a day.', rates_updated: 'Rates updated',
     rates_failed: 'Could not update rates — offline?', no_expenses_export: 'No expenses in this period',
@@ -110,50 +115,55 @@ const T = {
     cat_cigarettes: 'Cigarettes', cat_gifts: 'Gifts', cat_travel: 'Travel', cat_other: 'Other', cat_shopping: 'Shopping',
   },
   ru: {
-    app_name: 'Траты', period: 'Период', p_day: 'День', p_week: 'Неделя', p_month: 'Месяц', p_year: 'Год', p_custom: 'Период',
+    tab_rec: 'Регулярные', new_tx: 'Новая трата', edit_tx: 'Трата', to_current: 'К текущему', add_short: 'Трата',
+    repeat: 'Повторять каждый месяц', repeat_hint: 'Засчитается сейчас, следующая {d} добавится сама', repeat_linked: '{u} · след. {d}',
+    repeat_paused: 'Регулярная, на паузе', added_monthly: 'Записано. Следующая {d}', draft_closed: 'Трата не сохранена', draft_back: 'Продолжить',
+    need_amount: 'Введите сумму', need_name: 'Введите название', less_than: 'на {p}% меньше, чем {w}', more_than: 'на {p}% больше, чем {w}', same_as: 'столько же, сколько {w}',
+    ref_day: 'днём раньше', ref_week: 'на прошлой неделе', ref_month: 'в прошлом месяце', ref_year: 'в прошлом году', ref_custom: 'в предыдущем периоде', ref_same: '{w} к этому дню',
+    manage_cats: 'Категорий: {n}', rec_none_title: 'Регулярных трат пока нет',
+    rec_empty_long: 'Включите "Повторять каждый месяц", когда записываете трату, и она появится здесь.', per_month_long: 'в среднем за месяц',
+    app_name: 'Траты', period: 'Период', p_day: 'День', p_week: 'Неделя', p_month: 'Месяц', p_year: 'Год', p_custom: 'Даты',
     prev_period: 'Предыдущий период', next_period: 'Следующий период', report_currency: 'Валюта отчёта', from: 'С', to: 'По',
-    due_title: 'Пора оплатить', by_category: 'По категориям', clear_filter: 'Сбросить фильтр', converter: 'Конвертер',
-    cheat_sheet: 'Шпаргалка', more: 'Ещё', overview: 'Обзор', language: 'Язык', recurring: 'Регулярные траты', add: '+ Добавить',
+    due_title: 'Пора оплатить', by_category: 'По категориям', clear_filter: 'Сбросить фильтр',
+    more: 'Ещё', overview: 'Обзор', language: 'Язык', recurring: 'Регулярные траты', add: 'Добавить',
     recurring_hint: 'Постоянные суммы добавляются сами в нужный день. Если сумма меняется (аренда с коммуналкой), приложение напомнит, а сумму вы введёте сами.',
-    rec_find: 'Найти регулярные в истории', categories: 'Категории', currencies: 'Валюты и курс',
+    rec_find: 'Найти в истории', currencies: 'Валюты и курс',
     default_input_cur: 'Валюта ввода по умолчанию', refresh_rates: 'Обновить курс', export_title: 'Выгрузка для анализа',
     export_hint: 'CSV со всеми тратами за период. Отправьте его на Mac (AirDrop или Telegram) и положите в папку exports.',
-    exp_14: 'Последние 14 дней', exp_period: 'Выбранный на «Обзоре» период', exp_all: 'Все траты',
+    exp_14: 'Последние 14 дней', exp_period: 'Выбранный на "Обзоре" период', exp_all: 'Все траты',
     backup_title: 'Резервная копия и импорт', backup_hint: 'Данные хранятся только на этом устройстве. Делайте копию хотя бы раз в месяц.',
     backup_save: 'Сохранить резервную копию (JSON)', backup_restore: 'Восстановить из копии', import_mm: 'Импорт из Money Manager (Excel/CSV)',
     wipe: 'Удалить все данные', add_expense: 'Добавить трату', amount: 'Сумма', today: 'Сегодня', yesterday: 'Вчера', date: 'Дата',
-    note_ph: 'Комментарий (необязательно)', tap_category: 'Выберите категорию и нажмите «Сохранить»', close: 'Закрыть', delete: 'Удалить', save: 'Сохранить',
+    note_ph: 'Комментарий (необязательно)', close: 'Закрыть', delete: 'Удалить', save: 'Сохранить',
     icon: 'Иконка', name: 'Название', cat_delete: 'Удалить категорию', rec_name_ph: 'Название (например, Аренда)',
     rec_variable: 'Сумма меняется — напоминать, а не добавлять', category: 'Категория', every: 'Каждые', interval: 'Интервал',
     unit_month: 'мес.', unit_week: 'нед.', unit_year: 'год', rec_next: 'Следующее списание', active: 'Активна',
     rec_found: 'Найденные регулярные платежи', rec_found_hint: 'Отметьте те, что ещё действуют. Сумму и день можно поменять потом.',
     cancel: 'Отмена', add_selected: 'Добавить выбранные', import_title: 'Импорт из Money Manager', import: 'Импортировать',
-    spent: 'Потрачено', of_total: '{p}% от {t}', more_cats: 'Ещё {n} кат.',
-    vs_day: 'ко вчера', vs_week: 'к прошлой неделе', vs_month: 'к прошлому месяцу', vs_year: 'к прошлому году', vs_custom: 'к предыдущему периоду',
-    was: 'было {v}', prev_total: 'В предыдущем периоде: {v}', no_expenses_period: 'Трат за этот период нет', new_cat: 'новое',
-    no_category: 'Без категории', rec_hide: '🔁 Скрыть регулярные траты', rec_show: '🔁 Регулярные траты скрыты — показать',
+    more_cats: 'Ещё {n} кат.',
+    spent: 'Потрачено', prev_total: 'В предыдущем периоде: {v}', no_expenses_period: 'Трат за этот период нет', new_cat: 'новое',
+    no_category: 'Без категории', rec_hide: 'Скрыть регулярные траты', rec_show: 'Регулярные траты скрыты — показать',
     by_days: 'По дням', by_weeks: 'По неделям', by_months: 'По месяцам', by_years: 'По годам',
     avg_day: 'в среднем {v} в день', avg_week: 'в среднем {v} в нед.', avg_month: 'в среднем {v} в мес.', avg_year: 'в среднем {v} в год',
-    transactions: 'Операции', empty_tx: 'Пока пусто. Нажмите «+», чтобы добавить трату.', show_more: 'Показать ещё ({n})', fold_open: 'Показать все · {n}', fold_close: 'Свернуть',
-    recurring_tag: '🔁 регулярная', choose_cat: 'Выберите категорию', undo: 'Отменить', restore_btn: 'Вернуть', saved: 'Сохранено',
+    transactions: 'Операции', empty_tx: 'Пока пусто. Нажмите "+ Трата" и запишите первую.', show_more: 'Показать ещё ({n})', fold_open: 'Показать все · {n}', fold_close: 'Свернуть',
+    recurring_tag: 'регулярная', choose_cat: 'Выберите категорию', undo: 'Отменить', restore_btn: 'Вернуть', saved: 'Сохранено',
     deleted: 'Трата удалена', expenses_n: ['{n} трата', '{n} траты', '{n} трат'], archived: 'в архиве', cat_new: 'Новая категория',
     cat_title: 'Категория', archive: 'В архив', unarchive: 'Вернуть из архива', cat_archived: 'Категория в архиве: старые траты сохранены',
-    cat_unarchived: 'Категория снова активна', confirm_cat_delete: 'Удалить категорию «{n}»?',
+    cat_unarchived: 'Категория снова активна', confirm_cat_delete: 'Удалить категорию "{n}"?',
     rec_added: ['Добавлена {n} регулярная трата', 'Добавлено {n} регулярные траты', 'Добавлено {n} регулярных трат'],
     every_month: 'каждый месяц', every_week: 'каждую неделю', every_year: 'каждый год',
     every_n_month: 'каждые {n} мес.', every_n_week: 'каждые {n} нед.', every_n_year: 'каждые {n} г.',
-    next: 'след. {d}', paused: 'на паузе', varies: 'сумма меняется', per_month: '≈ в месяц',
-    rec_empty: 'Например: аренда, английский, подписки.', rec_title: 'Регулярная трата', rec_new: 'Новая регулярная трата',
-    next_on: 'Следующее списание: {d}', confirm_rec_delete: 'Удалить регулярную трату «{n}»? Уже добавленные траты останутся.',
+    next: 'след. {d}', paused: 'на паузе', varies: 'сумма меняется',
+    rec_title: 'Регулярная трата', rec_new: 'Новая регулярная трата',
+    next_on: 'Следующее списание: {d}', confirm_rec_delete: 'Удалить регулярную трату "{n}"? Уже добавленные траты останутся.',
     due_pay: 'Внести', due_skip: 'Пропустить', due_edit: 'Изменить', due_usual: 'обычно {v}', due_skipped: 'Пропущено, следующее {d}',
-    cur_VND: 'Донг', cur_RUB: 'Рубль', cur_USD: 'Доллар',
     rates_api: 'курс от {d}', rates_manual: 'курс задан вручную', rates_default: 'курс приблизительный — обновите',
     rates_info: '{m} ≈ {v} · {s}. Обновляется автоматически раз в день.', rates_updated: 'Курс обновлён',
     rates_failed: 'Не удалось обновить курс — нет интернета?', no_expenses_export: 'За этот период трат нет',
     restore_confirm: 'Заменить текущие данные копией от {d}? Трат в копии: {n}.', restored: 'Данные восстановлены',
     not_backup: 'Это не резервная копия этого приложения', storage_n: 'Трат: {n}', last_backup: 'последняя копия {d}',
     no_backup: 'копий ещё не было', persisted: 'хранилище защищено от очистки',
-    excel_fail: 'Не удалось загрузить модуль Excel — нужен интернет', no_cols: 'Не нашёл колонки «дата», «категория», «сумма»',
+    excel_fail: 'Не удалось загрузить модуль Excel — нужен интернет', no_cols: 'Не нашёл колонки "дата", "категория", "сумма"',
     no_expenses_file: 'В файле не нашлось расходов', read_fail: 'Не удалось прочитать файл',
     imp_found: 'Найдено расходов: <b>{n}</b>', imp_new: ', из них новых: <b>{n}</b> (остальные уже есть)',
     imp_period: 'Период: {a} – {b}. Валюты: {c}.', imp_cats: 'Категории:', imp_newcat: '(новая)',
@@ -231,7 +241,7 @@ const S = {
   from: null, to: null,
   catFilter: null,
   txLimit: 60,
-  open: { tx: false, cat: false },  // раскрыты ли блоки «Операции» и «По категориям»
+  open: { tx: false, cat: false },  // раскрыты ли операции и все категории
 };
 const catById = (id) => S.cats.find((c) => c.id === id);
 const catName = (c) => (c ? c.name || t(`cat_${c.key}`) : t('no_category'));
@@ -333,17 +343,38 @@ function fmtShort(v, cur) {
   if (a >= 1e5) return ru ? `${n(v / 1e3, 0)} тыс ${sym}` : `${n(v / 1e3, 0)}K ${sym}`;
   return fmt(v, cur);
 }
-function parseAmount(str) {
+// Точка или запятая — это и дробная часть, и разделитель тысяч. У донга дробной части нет: "250.000" — 250 тысяч.
+function parseAmount(str, cur) {
   if (str === '' || str == null) return NaN;
   if (typeof str === 'number') return str;
-  let s = String(str).replace(/\s/g, '').replace(/,/g, '.').toLowerCase();
+  let s = String(str).replace(/\s/g, '').toLowerCase();
   let mult = 1;
   if (/[kк]$/.test(s)) { mult = 1e3; s = s.slice(0, -1); }
   else if (/[mм]$/.test(s)) { mult = 1e6; s = s.slice(0, -1); }
-  // несколько точек — это разделители тысяч (1.250.000)
-  if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+  const seps = s.match(/[.,]/g) || [];
+  if (seps.length) {
+    const last = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+    const tail = s.length - last - 1;
+    const mixed = s.includes('.') && s.includes(',');
+    const thousands = !mixed && (seps.length > 1 || (mult === 1 && tail === 3 && CUR[cur]?.dec === 0));
+    s = thousands ? s.replace(/[.,]/g, '') : s.slice(0, last).replace(/[.,]/g, '') + '.' + s.slice(last + 1);
+  }
   const v = parseFloat(s) * mult;
   return Number.isFinite(v) ? v : NaN;
+}
+// Разряды в поле суммы разделяются пробелом прямо во время ввода; курсор остаётся у той же цифры.
+function groupAmount(v) {
+  const m = String(v).replace(/\s/g, '').match(/^(\d+)(.*)$/);
+  return m && !/\d[.,]\d{3}[.,]/.test(v) ? m[1].replace(/\B(?=(\d{3})+$)/g, '\u00a0') + m[2] : String(v);
+}
+function regroup(inp) {
+  const right = inp.value.slice(inp.selectionEnd ?? inp.value.length).replace(/\s/g, '').length;
+  const v = groupAmount(inp.value);
+  if (v === inp.value) return;
+  inp.value = v;
+  let pos = v.length;
+  for (let n = right; n > 0 && pos > 0; pos--) if (!/\s/.test(v[pos - 1])) n--;
+  try { inp.setSelectionRange(pos, pos); } catch (_) {}
 }
 function roundCur(v, cur) { const f = 10 ** CUR[cur].dec; return Math.round(v * f) / f; }
 const round = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
@@ -395,45 +426,51 @@ function toast(text, actionLabel, action) {
 }
 function segment(container, items, value, onChange) {
   container.innerHTML = '';
-  items.forEach(([v, label]) => {
-    const b = el('button', v === value ? 'on' : '', esc(label));
+  items.forEach(([v, label, aria]) => {
+    const b = el('button', '', esc(label));
+    if (aria) b.setAttribute('aria-label', aria);
     b.type = 'button';
-    b.onclick = () => { [...container.children].forEach((c) => c.classList.remove('on')); b.classList.add('on'); onChange(v); };
+    b.onclick = () => { pick(container, b); onChange(v); };
     container.append(b);
+    if (v === value) pick(container, b);
   });
+}
+function pick(container, on) {
+  [...container.children].forEach((c) => { c.classList.toggle('on', c === on); c.setAttribute('aria-pressed', String(c === on)); });
 }
 const curItems = () => CUR_ORDER.map((c) => [c, `${CUR[c].sym} ${c}`]);
 
-let openSheetEl = null;
+let openSheetEl = null, sheetReturn = null;
 function openSheet(id) {
   closeSheet();
+  sheetReturn = document.activeElement;
   openSheetEl = $(id);
   openSheetEl.classList.remove('hidden');
   openSheetEl.scrollTop = 0;
   $('#backdrop').classList.remove('hidden');
-  document.documentElement.classList.add('lock');  // страница под шторкой не прокручивается и не перехватывает свайп
-  fitSheet();
+  // фон под шторкой не прокручивается и недоступен с клавиатуры
+  document.documentElement.classList.add('locked');
+  $('#app').inert = true;
+  openSheetEl.focus({ preventScroll: true });
 }
 function closeSheet() {
-  if (openSheetEl) {
-    openSheetEl.classList.add('hidden');
-    openSheetEl.classList.remove('kb');
-    openSheetEl.style.bottom = openSheetEl.style.maxHeight = '';
-  }
+  if (!openSheetEl) return;
+  openSheetEl.classList.add('hidden');
   openSheetEl = null;
   $('#backdrop').classList.add('hidden');
-  document.documentElement.classList.remove('lock');
+  document.documentElement.classList.remove('locked');
+  $('#app').inert = false;
+  if (sheetReturn?.isConnected) sheetReturn.focus({ preventScroll: true });
+  sheetReturn = null;
 }
-// Клавиатура iOS не уменьшает окно, а перекрывает его: низ шторки уходил под клавиатуру
-// и до нижних категорий было не докрутить. Поднимаем шторку над клавиатурой по visualViewport.
-function fitSheet() {
-  const sh = openSheetEl, vv = window.visualViewport;
-  if (!sh || !vv) return;
-  const kb = Math.round(document.documentElement.clientHeight - vv.offsetTop - vv.height);
-  const on = kb > 80;
-  sh.classList.toggle('kb', on);
-  sh.style.bottom = on ? kb + 'px' : '';
-  sh.style.maxHeight = on ? Math.round(vv.height - 8) + 'px' : '';
+// Шторку закрыл сам человек (крестик, фон, свайп). Введённую новую трату можно вернуть.
+function dismissSheet() {
+  const draft = openSheetEl?.id === 'sheet-tx' && !txEdit && parseAmount($('#tx-amount').value, txState.currency) > 0
+    ? { ...txState, amount: $('#tx-amount').value, note: $('#tx-note').value } : null;
+  pendingImport = null;
+  document.activeElement?.blur();
+  closeSheet();
+  if (draft) toast(t('draft_closed'), t('draft_back'), () => openTxSheet(null, draft));
 }
 
 // Свайп вниз закрывает шторку: тянуть можно, когда она прокручена до верха
@@ -457,7 +494,7 @@ function swipeToClose(sh) {
   // начали листать шторку — убираем клавиатуру, чтобы были видны категории (как в приложениях iOS)
   sh.addEventListener('touchmove', (e) => {
     const a = document.activeElement;
-    if (!sh.classList.contains('kb') || !a || !sh.contains(a) || a.contains(e.target)) return;
+    if (!document.documentElement.classList.contains('kb') || !a || a === sh || !sh.contains(a) || a.contains(e.target)) return;
     a.blur();
   }, { passive: true });
   const end = () => {
@@ -466,7 +503,7 @@ function swipeToClose(sh) {
     if (!drag) return;
     drag = false;
     sh.style.transition = 'transform .18s ease-out';
-    if (dy > 110) { document.activeElement?.blur(); closeSheet(); }
+    if (dy > 110) dismissSheet();
     sh.style.transform = '';
     setTimeout(() => (sh.style.transition = ''), 200);
   };
@@ -510,13 +547,20 @@ function rerender() {
 }
 function renderMain() {
   const cur = S.settings.viewCur;
-  $('#view-cur').textContent = CUR[cur].sym;
-  [...$('#period-seg').children].forEach((b) => b.classList.toggle('on', b.dataset.p === S.period));
-  $('#period-label').textContent = periodLabel();
-  $('#custom-range').classList.toggle('hidden', S.period !== 'custom');
-  if (S.period === 'custom') { $('#range-from').value = S.from; $('#range-to').value = S.to; }
-  $('#next-period').style.visibility = S.period === 'custom' ? 'hidden' : '';
-  $('#prev-period').style.visibility = S.period === 'custom' ? 'hidden' : '';
+  segment($('#view-cur'), CUR_ORDER.map((c) => [c, CUR[c].sym, c]), cur, async (v) => { S.settings.viewCur = v; await saveSettings(); renderAll(); });
+  pick($('#period-seg'), $(`#period-seg [data-p="${S.period}"]`));
+  const label = periodLabel();
+  $('#period-label').textContent = label;
+  $('#period-label').classList.toggle('long', label.length > 11);
+  const custom = S.period === 'custom';
+  $('#custom-range').classList.toggle('hidden', !custom);
+  if (custom) { $('#range-from').value = S.from; $('#range-to').value = S.to; }
+  const td = todayStr(), end = currentRange()[1];
+  $('#prev-period').classList.toggle('hidden', custom);
+  $('#next-period').classList.toggle('hidden', custom);
+  // вперёд листать некуда, если там нет трат
+  $('#next-period').disabled = end >= td && !S.tx.some((x) => x.date > end);
+  $('#to-current').classList.toggle('hidden', custom || (currentRange()[0] <= td && td <= end));
 
   renderDue();
 
@@ -529,103 +573,121 @@ function renderMain() {
   const cats = [...byCat.entries()].map(([id, v]) => ({ id, v, cat: catById(id) })).sort((a, b) => b.v - a.v);
   if (S.catFilter && !byCat.has(S.catFilter)) S.catFilter = null;
 
-  renderDonut(cats, total, cur);
-
-  // сравнение с прошлым периодом
-  const d = $('#total-delta');
-  if (prev.total > 0 && total > 0) {
-    const pct = ((total - prev.total) / prev.total) * 100;
-    const cls = pct > 0.5 ? 'up' : pct < -0.5 ? 'down' : '';
-    d.innerHTML = `<span class="${cls}">${pct > 0 ? '▲ +' : pct < 0 ? '▼ ' : ''}${Math.round(pct)}%</span> ${esc(t('vs_' + S.period))}${pr[2] ? ` (${esc(short(pr[0]))} – ${esc(short(pr[1]))})` : ''} · ${esc(t('was', { v: fmt(prev.total, cur) }))}`;
-  } else if (prev.total > 0) d.textContent = t('prev_total', { v: fmt(prev.total, cur) });
-  else d.textContent = '';
-
-  // список категорий
-  const ul = $('#cat-list');
-  ul.innerHTML = '';
-  if (!cats.length) ul.append(el('li', 'empty', esc(t('no_expenses_period'))));
-  const max = cats[0]?.v || 1;
-  for (const { id, v, cat } of cats) {
-    const p = prev.byCat.get(id) || 0;
-    let delta = '';
-    if (p > 0) {
-      const pct = Math.round(((v - p) / p) * 100);
-      if (pct !== 0) delta = `<span class="${pct > 0 ? 'up' : 'down'}">${pct > 0 ? '+' : ''}${pct}%</span> · `;
-    } else if (prev.total > 0) delta = `<span>${esc(t('new_cat'))}</span> · `;
-    const li = el('li', S.catFilter === id ? 'sel' : '', `
-      <span class="emo">${esc(cat?.emoji || '❓')}</span>
-      <span class="name">${esc(catName(cat))}</span>
-      <span class="amt">${esc(fmt(v, cur))}</span>
-      <span class="meter"><i style="width:${(v / max) * 100}%;background:${color(cat?.color)}"></i></span>
-      <span class="meta">${delta}${total ? Math.round((v / total) * 100) : 0}%</span>`);
-    li.onclick = () => { S.catFilter = S.catFilter === id ? null : id; S.txLimit = 60; rerender(); };
-    ul.append(li);
-  }
+  renderTotal(total, prev, pr, cur);
+  const colors = viewColors(cats);
+  renderDonut(cats, total, cur, colors);
+  renderCats(cats, total, prev, cur, colors);
   $('#clear-filter').classList.toggle('hidden', !S.catFilter);
   const rt = $('#rec-toggle');
   rt.classList.toggle('hidden', !S.tx.some((x) => x.recId));
-  rt.textContent = S.settings.hideRec ? t('rec_show') : t('rec_hide');
+  rt.querySelector('span').textContent = S.settings.hideRec ? t('rec_show') : t('rec_hide');
 
+  // пока трат нет совсем, пустые блоки не показываем
+  for (const id of ['#tx-card', '#cat-card']) $(id).classList.toggle('hidden', !S.tx.length);
+  $('#bars-card').classList.toggle('hidden', !S.tx.length);
   renderBars(cur);
-  renderTxList(list, cur);
-  applyFold('cat', '#cat-list > li', cats.length);
+  renderTxList(list, cur, colors);
 }
 
+function setTotal(box, text) {
+  box.textContent = text;
+  box.dataset.len = text.length <= 9 ? 's' : text.length <= 11 ? 'm' : text.length <= 13 ? 'l' : 'xl';
+}
+// Центр кольца: итог периода и он же в другой валюте; под кольцом — сравнение с прошлым периодом
+function renderTotal(total, prev, pr, cur) {
+  setTotal($('#total'), fmt(total, cur, { dec: total >= 100 ? 0 : undefined }));
+  $('#mini-total').textContent = fmtShort(total, cur);
+  const other = cur === 'VND' ? 'RUB' : 'VND';
+  $('#total-lbl').textContent = t('spent');
+  $('#total-alt').textContent = total > 0 ? `≈ ${fmtShort(conv(total, cur, other), other)}` : '';
+  const parts = [];
+  if (prev.total > 0 && total > 0) {
+    const pct = Math.round(((total - prev.total) / prev.total) * 100);
+    const w = pr[2] ? t('ref_same', { w: t('ref_' + S.period) }) : t('ref_' + S.period);
+    parts.push(t(pct < 0 ? 'less_than' : pct > 0 ? 'more_than' : 'same_as', { p: Math.abs(pct), w }));
+  } else if (prev.total > 0) parts.push(t('prev_total', { v: fmt(prev.total, cur) }));
+  else if (!total) parts.push(t('no_expenses_period'));
+  $('#total-sub').textContent = cap(parts.join(', '));
+}
+
+// Цвета на экране: слотов 8, категорий больше. Если два крупных сегмента попали в один цвет,
+// меньший получает свободный, чтобы на кольце не было двух одинаковых.
+function viewColors(cats) {
+  const m = new Map(), used = new Set();
+  cats.forEach((c, i) => {
+    let slot = (c.cat?.color ?? 0) % SLOTS;
+    if (i < CHART_MAX) {
+      while (used.has(slot)) slot = (slot + 1) % SLOTS;
+      used.add(slot);
+    }
+    m.set(c.id, c.cat ? color(slot) : color(null));
+  });
+  return m;
+}
+function setFilter(id) { S.catFilter = S.catFilter === id ? null : id; S.txLimit = 60; rerender(); }
 function arcPath(cx, cy, r0, r1, a0, a1) {
-  const p = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+  const p = (r, a) => `${(cx + r * Math.sin(a)).toFixed(2)} ${(cy - r * Math.cos(a)).toFixed(2)}`;
   const large = a1 - a0 > Math.PI ? 1 : 0;
-  const [x0, y0] = p(r1, a0), [x1, y1] = p(r1, a1), [x2, y2] = p(r0, a1), [x3, y3] = p(r0, a0);
-  return `M${x0} ${y0}A${r1} ${r1} 0 ${large} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${large} 0 ${x3} ${y3}Z`;
+  return `M${p(r1, a0)}A${r1} ${r1} 0 ${large} 1 ${p(r1, a1)}L${p(r0, a1)}A${r0} ${r0} 0 ${large} 0 ${p(r0, a0)}Z`;
 }
-
-function renderDonut(cats, total, cur) {
-  const svg = $('#donut');
-  const center = $('#donut-center');
+function renderDonut(cats, total, cur, colors) {
+  const svg = $('#donut'), R1 = 98, R0 = 74, C = 100;
   svg.innerHTML = '';
-  const R1 = 98, R0 = 72, C = 100;
-  if (!total) {
-    svg.innerHTML = `<circle cx="100" cy="100" r="85" fill="none" stroke="var(--surface-2)" stroke-width="26"/>`;
-    center.innerHTML = `<div class="lbl">${esc(t('spent'))}</div><div class="val">${esc(fmt(0, cur))}</div>`;
-    return;
-  }
-  // топ-7 категорий, остальное сворачиваем в один серый сегмент
-  const segs = cats.slice(0, CHART_MAX).map((c) => ({ ...c }));
+  svg.classList.toggle('has-sel', !!S.catFilter);
+  if (!total) { svg.innerHTML = `<circle cx="100" cy="100" r="86" fill="none" stroke="var(--fill)" stroke-width="24"/>`; return; }
+  const segs = cats.slice(0, CHART_MAX).map((c) => ({ ...c, name: catName(c.cat), ids: [c.id] }));
   if (cats.length > CHART_MAX) {
     const rest = cats.slice(CHART_MAX);
-    segs.push({ id: '__other', v: rest.reduce((s, c) => s + c.v, 0), cat: { name: t('more_cats', { n: rest.length }), color: null }, ids: rest.map((c) => c.id) });
+    segs.push({ v: rest.reduce((x, c) => x + c.v, 0), name: t('more_cats', { n: rest.length }), ids: rest.map((c) => c.id), rest: true });
   }
-  const gap = segs.length > 1 ? 2 / R1 : 0; // 2px зазор между сегментами
+  const gap = segs.length > 1 ? 0.022 : 0;
   let a = 0;
-  const sel = S.catFilter;
-  let selSeg = null;
   for (const s of segs) {
     const sweep = (s.v / total) * Math.PI * 2;
-    const a0 = a + gap / 2, a1 = Math.max(a0 + 0.004, a + sweep - gap / 2);
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', sweep >= Math.PI * 2 - 1e-6 ? arcPath(C, C, R0, R1, 0, Math.PI * 1.999999) : arcPath(C, C, R0, R1, a0, a1));
-    path.setAttribute('fill', color(s.cat?.color));
-    const isSel = sel && (s.id === sel || s.ids?.includes(sel));
-    if (isSel) { path.classList.add('sel'); selSeg = s; }
-    path.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (s.id === '__other') { if (!S.open.cat) toggleFold('cat'); document.querySelector(`#cat-list li:nth-child(${CHART_MAX + 1})`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      S.catFilter = S.catFilter === s.id ? null : s.id; S.txLimit = 60; rerender();
-    });
-    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-    title.textContent = `${catName(s.cat)}: ${fmt(s.v, cur)}`;
-    path.append(title);
-    svg.append(path);
+    const a1 = segs.length > 1 ? Math.max(a + gap / 2 + 0.004, a + sweep - gap / 2) : Math.PI * 1.99999;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const mid = a + sweep / 2, r = (R0 + R1) / 2;
+    // эмодзи прямо на крупных сегментах: категорию видно без сверки цветов
+    const mark = !s.rest && sweep > 0.42 ? `<text x="${(C + r * Math.sin(mid)).toFixed(1)}" y="${(C - r * Math.cos(mid)).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${esc(s.cat?.emoji || '')}</text>` : '';
+    g.innerHTML = `<title>${esc(s.name)}: ${esc(fmt(s.v, cur))}</title><path d="${arcPath(C, C, R0, R1, a + gap / 2, a1)}" fill="${s.rest ? 'var(--other)' : colors.get(s.id)}"/>${mark}`;
+    if (s.ids.includes(S.catFilter)) g.classList.add('sel');
+    g.onclick = () => {
+      if (!s.rest) { setFilter(s.id); return; }
+      S.open.cat = true; rerender();
+      $('#cat-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    svg.append(g);
     a += sweep;
   }
-  svg.classList.toggle('has-sel', !!selSeg);
-  if (selSeg) {
-    const v = selSeg.id === sel ? selSeg.v : cats.find((c) => c.id === sel).v;
-    const c = catById(sel);
-    center.innerHTML = `<div class="lbl">${esc((c?.emoji || '') + ' ' + catName(c))}</div><div class="val">${esc(fmtShort(v, cur))}</div><div class="sub">${esc(t('of_total', { p: Math.round((v / total) * 100), t: fmtShort(total, cur) }))}</div>`;
-  } else {
-    const other = cur === 'VND' ? 'RUB' : 'VND';
-    center.innerHTML = `<div class="lbl">${esc(t('spent'))}</div><div class="val">${esc(fmtShort(total, cur))}</div><div class="sub">≈ ${esc(fmtShort(conv(total, cur, other), other))}</div>`;
+}
+const CATS_LIST = 5;
+function renderCats(cats, total, prev, cur, colors) {
+  const ul = $('#cat-list'), more = $('#cat-more');
+  ul.innerHTML = '';
+  if (!cats.length) ul.append(el('li', 'empty', esc(t('no_expenses_period'))));
+  const foldable = cats.length > CATS_LIST + 1;
+  const closed = foldable && !S.open.cat && cats.findIndex((c) => c.id === S.catFilter) < CATS_LIST;
+  for (const { id, v, cat } of closed ? cats.slice(0, CATS_LIST) : cats) {
+    const p = prev.byCat.get(id) || 0, share = Math.round((v / total) * 100);
+    let delta = '';
+    if (p > 0) {
+      const pct = Math.round(((v - p) / p) * 100);
+      if (pct) delta = `<span class="${pct > 0 ? 'up' : 'down'}">${pct > 0 ? '+' : '−'}${Math.abs(pct)}%</span> · `;
+    } else if (prev.total > 0) delta = `${esc(t('new_cat'))} · `;
+    const li = el('li');
+    const b = el('button', 'cat-row', `
+      <span class="station" style="--c:${colors.get(id)}">${esc(cat?.emoji || '❓')}</span>
+      <span class="grow"><span class="t1">${esc(catName(cat))}</span><span class="meter"><i style="width:${(v / cats[0].v) * 100}%;background:${colors.get(id)}"></i></span></span>
+      <span class="right">${esc(fmt(v, cur, { dec: v >= 100 ? 0 : undefined }))}<span class="t2">${delta}${share < 1 ? '<1' : share}%</span></span>`);
+    b.setAttribute('aria-pressed', String(S.catFilter === id));
+    b.onclick = () => setFilter(id);
+    li.append(b);
+    ul.append(li);
   }
+  more.classList.toggle('hidden', !foldable);
+  more.textContent = closed ? t('fold_open', { n: cats.length }) : t('fold_close');
+  more.setAttribute('aria-expanded', String(!closed));
+  more.onclick = () => { S.open.cat = closed; rerender(); };
 }
 
 // Столбики следуют за переключателем периода: День — последние 30 дней, Неделя — 12 недель,
@@ -703,11 +765,11 @@ function renderBars(cur) {
   const defaultInfo = selected >= 0 ? `${buckets[selected].full}: ${fmtShort(buckets[selected].v, cur)}` : avgText;
   info.textContent = defaultInfo;
 
-  const W = Math.max(260, Math.round($('#bars').clientWidth || 340)), H = 150, top = 8, bottom = 18, n = buckets.length;
+  const W = Math.max(260, Math.round($('#bars').clientWidth || 340)), H = 170, top = 8, bottom = 24, n = buckets.length;
   const max = Math.max(...buckets.map((x) => x.v), 1);
   const slot = W / n, bw = Math.max(2, Math.min(slot - 2, 48));
   const y = (v) => top + (H - top - bottom) * (1 - v / max);
-  const fillOf = (i) => (selected < 0 || i === selected ? 'var(--bar)' : 'var(--bar-dim)');
+  const fillOf = (i) => (selected < 0 || i === selected ? 'var(--accent)' : 'var(--bar-dim)');
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t(titles[unit]))}">`;
   svg += `<line class="grid" x1="0" x2="${W}" y1="${y(max)}" y2="${y(max)}"/>`;
   const every = n > 20 ? 5 : n > 12 ? 2 : unit === 'week' ? 2 : 1;
@@ -721,7 +783,7 @@ function renderBars(cur) {
     }
     svg += `<rect class="hit" x="${i * slot}" y="0" width="${slot}" height="${H}" data-i="${i}"/>`;
     // подписи считаем от правого края, чтобы текущий период всегда был подписан
-    if ((n - 1 - i) % every === 0) svg += `<text x="${bx + bw / 2}" y="${H - 4}" text-anchor="middle"${i === selected ? ' class="sel"' : ''}>${esc(x.label)}</text>`;
+    if ((n - 1 - i) % every === 0) svg += `<text x="${bx + bw / 2}" y="${H - 6}" text-anchor="middle"${i === selected ? ' class="sel"' : ''}>${esc(x.label)}</text>`;
   });
   if (avg && avg < max) svg += `<line class="avg" x1="0" x2="${W}" y1="${y(avg)}" y2="${y(avg)}"/>`;
   svg += `<line class="axis" x1="0" x2="${W}" y1="${H - bottom}" y2="${H - bottom}"/></svg>`;
@@ -738,10 +800,10 @@ function renderBars(cur) {
         rerender();
         return;
       }
-      if (active === i) { active = null; info.textContent = defaultInfo; box.querySelectorAll('.b-path').forEach((p) => p.setAttribute('fill', 'var(--bar)')); return; }
+      if (active === i) { active = null; info.textContent = defaultInfo; box.querySelectorAll('.b-path').forEach((p) => p.setAttribute('fill', 'var(--accent)')); return; }
       active = i;
       info.textContent = `${buckets[i].full}: ${fmt(buckets[i].v, cur)}`;
-      box.querySelectorAll('.b-path').forEach((p) => p.setAttribute('fill', +p.dataset.i === i ? 'var(--bar)' : 'var(--bar-dim)'));
+      box.querySelectorAll('.b-path').forEach((p) => p.setAttribute('fill', +p.dataset.i === i ? 'var(--accent)' : 'var(--bar-dim)'));
     });
   });
 }
@@ -751,7 +813,7 @@ function dayLabel(d) {
   if (d === addDays(todayStr(), -1)) return t('yesterday');
   return longDay(d);
 }
-function renderTxList(list, cur) {
+function renderTxList(list, cur, colors) {
   const box = $('#tx-list');
   box.innerHTML = '';
   let items = S.catFilter ? list.filter((x) => x.categoryId === S.catFilter) : list;
@@ -773,22 +835,22 @@ function renderTxList(list, cur) {
     const cat = catById(x.categoryId);
     const sub = [x.note ? catName(cat) : '', x.recId ? t('recurring_tag') : ''].filter(Boolean).join(' · ');
     const row = el('button', 'tx-row', `
-      <span class="emo">${esc(cat?.emoji || '❓')}</span>
-      <span><div class="t1">${esc(x.note || catName(cat))}</div><div class="t2">${esc(sub)}</div></span>
-      <span><div class="a1">${esc(fmt(x.amount, x.currency))}</div>${x.currency !== cur ? `<div class="a2">≈ ${esc(fmt(txIn(x, cur), cur))}</div>` : ''}</span>`);
+      <span class="station" style="--c:${colors.get(x.categoryId)}">${esc(cat?.emoji || '❓')}</span>
+      <span class="grow"><span class="t1">${esc(x.note || catName(cat))}</span>${sub ? `<span class="t2">${esc(sub)}</span>` : ''}</span>
+      <span class="right">${esc(fmt(x.amount, x.currency))}${x.currency !== cur ? `<span class="t2">≈ ${esc(fmt(txIn(x, cur), cur, { dec: txIn(x, cur) >= 100 ? 0 : undefined }))}</span>` : ''}</span>`);
     row.onclick = () => openTxSheet(x);
     group.append(row);
   }
   if (items.length > shown.length) {
-    const more = el('button', 'more-btn', esc(t('show_more', { n: items.length - shown.length })));
+    const more = el('button', 'btn wide', esc(t('show_more', { n: items.length - shown.length })));
     more.onclick = () => { S.txLimit += 100; renderMain(); };
     box.append(more);
   }
   applyFold('tx', '.tx-row', items.length);
 }
 
-/* Свёрнутый блок: видно 2,5 строки, остальное под градиентом; кнопка раскрывает и сворачивает */
-const FOLD_ROWS = 2.5;
+/* Свёрнутый блок: видно 4,5 строки, остальное под градиентом; кнопка раскрывает и сворачивает */
+const FOLD_ROWS = 4.5;
 function foldHeight(box, rowSel) {
   const rows = box.querySelectorAll(rowSel);
   const n = Math.floor(FOLD_ROWS);
@@ -857,12 +919,14 @@ function openTxSheet(x, prefill) {
     date: x?.date || p.date || (S.period === 'day' && S.anchor <= todayStr() ? S.anchor : todayStr()),
     categoryId: x?.categoryId || p.categoryId || null,
     recId: p.recId || null,
+    repeat: !!p.repeat,
   };
-  $('#tx-amount').value = x ? String(x.amount) : p.amount ? String(p.amount) : '';
+  $('#tx-sheet-title').textContent = t(x ? 'edit_tx' : 'new_tx');
+  $('#tx-amount').value = groupAmount(x?.amount || p.amount || '');
   $('#tx-note').value = x?.note || p.note || '';
   segment($('#tx-cur'), curItems(), txState.currency, (v) => { txState.currency = v; updateAmountHint(); });
   updateTxDate();
-  $('#tx-hint').classList.toggle('hidden', !!x);
+  updateRepeat();
   $('#tx-delete').classList.toggle('hidden', !x);
   renderTxCats();
   updateAmountHint();
@@ -878,41 +942,98 @@ function updateTxSave() {
   b.textContent = !txEdit && c ? `${t('save')} · ${c.emoji} ${catName(c)}` : t('save');
   b.classList.toggle('dim', !c);
 }
-function renderTxCats() {
+const CATS_SHOWN = 8;
+function renderTxCats(all) {
   const grid = $('#tx-cats');
   grid.innerHTML = '';
   let cats = catsByUsage();
   const pinned = catById(txState.categoryId);
   if (pinned) cats = [pinned, ...cats.filter((c) => c.id !== pinned.id)];
+  const rest = all || cats.length <= CATS_SHOWN ? 0 : cats.length - CATS_SHOWN + 1;
+  if (rest) cats = cats.slice(0, CATS_SHOWN - 1);
   for (const c of cats) {
-    const b = el('button', c.id === txState.categoryId ? 'on' : '', `<span class="e">${esc(c.emoji)}</span><span class="n">${esc(catName(c))}</span>`);
+    const b = el('button', '', `<span class="e">${esc(c.emoji)}</span><span class="n">${esc(catName(c))}</span>`);
     b.type = 'button';
     // выбор категории не сохраняет трату — сохраняет кнопка «Сохранить» (защита от промаха)
     b.onclick = () => {
       txState.categoryId = c.id;
-      grid.querySelectorAll('button').forEach((y) => y.classList.remove('on'));
-      b.classList.add('on');
+      pick(grid, b);
       updateTxSave();
+      updateRepeat();
     };
+    grid.append(b);
+    if (c.id === txState.categoryId) pick(grid, b);
+  }
+  if (rest) {
+    const b = el('button', 'rest', `<span class="e">+${rest}</span><span class="n">${esc(t('more'))}</span>`);
+    b.type = 'button';
+    b.onclick = () => renderTxCats(true);
     grid.append(b);
   }
 }
 function updateTxDate() {
   $('#tx-date').value = txState.date;
   const td = todayStr();
-  [...$('#tx-date-chips').children].forEach((b) => b.classList.toggle('on', addDays(td, +b.dataset.d) === txState.date));
+  pick($('#tx-date-chips'), [...$('#tx-date-chips').children].find((b) => addDays(td, +b.dataset.d) === txState.date));
+  updateRepeat();
+}
+// Ошибка в поле: подсветка, тряска и текст
+function invalid(sel, msg) {
+  const a = $(sel);
+  a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake');
+  a.setAttribute('aria-invalid', 'true');
+  a.addEventListener('input', () => a.removeAttribute('aria-invalid'), { once: true });
+  a.focus();
+  toast(msg);
 }
 function updateAmountHint() {
-  const v = parseAmount($('#tx-amount').value);
+  const v = parseAmount($('#tx-amount').value, txState.currency);
   const h = $('#tx-amount-hint');
   if (!(v > 0)) { h.textContent = ''; return; }
   const cur = txState.currency;
   const others = CUR_ORDER.filter((c) => c !== cur);
-  h.textContent = `${fmt(v, cur)} ≈ ` + others.map((o) => fmt(conv(v, cur, o), o)).join(' ≈ ');
+  h.textContent = '≈ ' + others.map((o) => { const c = conv(v, cur, o); return fmt(c, o, { dec: c >= 100 ? 0 : undefined }); }).join(' · ');
+}
+// Повтор: у новой или обычной траты — переключатель, у уже регулярной — ссылка на её правило.
+const linkedRule = () => S.rec.find((r) => r.id === (txEdit?.recId || txState.recId));
+function nextMonthly(date) {
+  const day = parse(date).getDate();
+  let next = addMonths(date, 1, day);
+  while (next <= todayStr()) next = addMonths(next, 1, day);  // пропущенные месяцы сами не добавляем
+  return next;
+}
+function updateRepeat() {
+  const r = linkedRule();
+  $('#tx-repeat-row').classList.toggle('hidden', !!r);
+  $('#tx-rule').classList.toggle('hidden', !r || !txEdit);
+  if (r) $('#tx-rule-text').textContent = r.active ? cap(t('repeat_linked', { u: unitText(r), d: short(r.next) })) : t('repeat_paused');
+  $('#tx-repeat').checked = txState.repeat;
+  const h = $('#tx-repeat-hint');
+  h.classList.toggle('hidden', !txState.repeat || !!r);
+  h.textContent = t('repeat_hint', { d: short(nextMonthly(txState.date)) });
+}
+// Создаёт ежемесячное правило для траты. Если такое уже есть (та же категория и название) — обновляет его.
+async function makeMonthly(x) {
+  const name = x.note && x.note !== catName(catById(x.categoryId)) ? x.note : null;
+  const same = S.rec.find((r) => r.categoryId === x.categoryId && (r.name || '').toLowerCase() === (name || '').toLowerCase());
+  const next = nextMonthly(x.date);
+  const r = same || { id: uid(), name, categoryId: x.categoryId, every: 1, unit: 'month', variable: false };
+  const before = same ? { ...same } : null;
+  Object.assign(r, { amount: x.amount, currency: x.currency, active: true, next: same && same.active && same.next > next ? same.next : next });
+  if (!same) { r.day = parse(x.date).getDate(); S.rec.push(r); } else if (!r.day) r.day = parse(r.next).getDate();
+  await dbPut('rec', r);
+  x.recId = r.id;
+  return { rule: r, before };
+}
+// Отмена: возвращает правило в прежнее состояние или убирает, если его создала эта трата.
+async function undoRule({ rule, before }) {
+  if (before) { Object.assign(rule, before); await dbPut('rec', rule); return; }
+  await dbDel('rec', rule.id);
+  S.rec = S.rec.filter((r) => r.id !== rule.id);
 }
 async function saveTx() {
-  const amount = parseAmount($('#tx-amount').value);
-  if (!(amount > 0)) { const a = $('#tx-amount'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); a.focus(); return; }
+  const amount = parseAmount($('#tx-amount').value, txState.currency);
+  if (!(amount > 0)) { invalid('#tx-amount', t('need_amount')); return; }
   if (!txState.categoryId) { toast(t('choose_cat')); return; }
   const isNew = !txEdit;
   const x = txEdit ? { ...txEdit } : { id: uid(), createdAt: new Date().toISOString() };
@@ -926,26 +1047,31 @@ async function saveTx() {
   });
   if (changedMoney) { const fx = freshRates(); if (fx) x.fx = fx; else delete x.fx; }
   if (isNew && txState.recId) x.recId = txState.recId;
+  let ruleChange = null;
+  if (txState.repeat && !linkedRule()) ruleChange = await makeMonthly(x);
   await dbPut('tx', x);
   const i = S.tx.findIndex((y) => y.id === x.id);
   if (i >= 0) S.tx[i] = x; else S.tx.push(x);
   // оплата регулярной траты с меняющейся суммой: запоминаем сумму и переносим на следующий срок
-  let paidRule = null;
   if (isNew && txState.recId) {
     const r = S.rec.find((y) => y.id === txState.recId);
-    if (r) { r.amount = x.amount; r.currency = x.currency; r.next = nextOccurrence(r, r.next); await dbPut('rec', r); paidRule = r; }
+    if (r) {
+      ruleChange = { rule: r, before: { ...r } };
+      Object.assign(r, { amount: x.amount, currency: x.currency, next: nextOccurrence(r, r.next) });
+      await dbPut('rec', r);
+    }
   }
   if (!txState.recId && S.settings.inputCur !== x.currency) { S.settings.inputCur = x.currency; saveSettings(); }
   closeSheet();
   renderAll();
   const cat = catById(x.categoryId);
-  if (isNew) toast(`${cat.emoji} ${fmt(x.amount, x.currency)} — ${catName(cat)}`, t('undo'), () => deleteTx(x, true, paidRule));
-  else toast(t('saved'));
+  if (isNew) toast(ruleChange && txState.repeat ? t('added_monthly', { d: short(ruleChange.rule.next) }) : `${cat.emoji} ${fmt(x.amount, x.currency)} · ${catName(cat)}`, t('undo'), () => deleteTx(x, true, ruleChange));
+  else toast(ruleChange ? t('added_monthly', { d: short(ruleChange.rule.next) }) : t('saved'));
 }
-async function deleteTx(x, silent, paidRule) {
+async function deleteTx(x, silent, ruleChange) {
   await dbDel('tx', x.id);
   S.tx = S.tx.filter((y) => y.id !== x.id);
-  if (paidRule) { paidRule.next = x.date; await dbPut('rec', paidRule); }  // отмена оплаты — напоминание возвращается
+  if (ruleChange) await undoRule(ruleChange);
   closeSheet();
   renderAll();
   if (!silent) toast(t('deleted'), t('restore_btn'), async () => { await dbPut('tx', x); S.tx.push(x); renderAll(); });
@@ -954,18 +1080,21 @@ async function deleteTx(x, silent, paidRule) {
 /* ============================== Категории ============================== */
 
 let catEdit = null, catColor = 0;
+// строка списка, которая открывает карточку: настоящая кнопка, чтобы работала с клавиатуры
+function tapRow(dim, html) { const li = el('li', dim ? 'archived' : ''); li.append(el('button', 'row', html)); return li; }
 function renderCatManage() {
   const ul = $('#cat-manage');
   ul.innerHTML = '';
+  $('#cats-summary').textContent = t('manage_cats', { n: S.cats.filter((c) => !c.archived).length });
   const counts = new Map();
   for (const x of S.tx) counts.set(x.categoryId, (counts.get(x.categoryId) || 0) + 1);
   const sorted = [...S.cats].sort((a, b) => (a.archived - b.archived) || a.order - b.order);
   for (const c of sorted) {
-    const li = el('li', c.archived ? 'archived' : '', `
-      <span class="emo">${esc(c.emoji)}</span>
-      <span class="grow"><div class="t1">${esc(catName(c))}</div><div class="t2">${esc(tn('expenses_n', counts.get(c.id) || 0))}${c.archived ? ' · ' + esc(t('archived')) : ''}</div></span>
-      <span class="dot" style="background:${color(c.color)}"></span>`);
-    li.onclick = () => openCatSheet(c);
+    const li = tapRow(c.archived, `
+      <span class="station" style="--c:${color(c.color)}">${esc(c.emoji)}</span>
+      <span class="grow"><span class="t1">${esc(catName(c))}</span><span class="t2">${esc(tn('expenses_n', counts.get(c.id) || 0))}${c.archived ? ' · ' + esc(t('archived')) : ''}</span></span>
+      <svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg>`);
+    li.firstChild.onclick = () => openCatSheet(c);
     ul.append(li);
   }
 }
@@ -978,12 +1107,13 @@ function openCatSheet(c) {
   const sw = $('#cat-colors');
   sw.innerHTML = '';
   for (let i = 0; i < SLOTS; i++) {
-    const b = el('button', i === catColor ? 'on' : '');
+    const b = el('button');
     b.type = 'button';
-    b.style.background = color(i);
+    b.style.setProperty('--c', color(i));
     b.setAttribute('aria-label', `${i + 1}`);
-    b.onclick = () => { catColor = i; [...sw.children].forEach((y) => y.classList.remove('on')); b.classList.add('on'); };
+    b.onclick = () => { catColor = i; pick(sw, b); };
     sw.append(b);
+    if (i === catColor) pick(sw, b);
   }
   const used = c && (S.tx.some((x) => x.categoryId === c.id) || S.rec.some((r) => r.categoryId === c.id));
   $('#cat-archive').classList.toggle('hidden', !c);
@@ -994,7 +1124,7 @@ function openCatSheet(c) {
 }
 async function saveCat(archiveToggle) {
   const name = $('#cat-name').value.trim();
-  if (!name) { $('#cat-name').focus(); return; }
+  if (!name) { invalid('#cat-name', t('need_name')); return; }
   const c = catEdit ? { ...catEdit } : { id: uid(), order: Math.max(0, ...S.cats.map((x) => x.order)) + 1, archived: false };
   // если у стандартной категории оставили стандартное название — оно продолжит переводиться
   c.name = c.key && (name === T.en[`cat_${c.key}`] || name === T.ru[`cat_${c.key}`]) ? null : name;
@@ -1049,22 +1179,26 @@ async function runRecurring() {
 function renderDue() {
   const due = S.rec.filter((r) => r.active && r.variable && r.next <= todayStr()).sort((a, b) => a.next.localeCompare(b.next));
   $('#due-card').classList.toggle('hidden', !due.length);
+  // на Обзоре — одна строка со ссылкой, действия живут на вкладке "Регулярные"
+  $('#due-line').classList.toggle('hidden', !due.length);
+  $('#due-line span').textContent = `${t('due_title')}: ${due.length === 1 ? recName(due[0]) : due.length}`;
+  $('#due-badge').classList.toggle('hidden', !due.length);
+  $('#due-badge').textContent = due.length;
   const ul = $('#due-list');
   ul.innerHTML = '';
   for (const r of due) {
     const c = catById(r.categoryId);
     const li = el('li', '', `
-      <span class="emo">${esc(c?.emoji || '🔁')}</span>
-      <span class="grow"><div class="t1">${esc(recName(r))}</div><div class="t2">${esc(short(r.next))} · ${esc(t('due_usual', { v: fmt(r.amount, r.currency) }))}</div></span>`);
+      <span class="station" style="--c:${color(c?.color)}">${esc(c?.emoji || '🏷️')}</span>
+      <span class="grow"><span class="t1">${esc(recName(r))}</span><span class="t2">${esc(short(r.next))} · ${esc(t('due_usual', { v: fmt(r.amount, r.currency) }))}</span></span>`);
     const skip = el('button', 'btn', esc(t('due_skip')));
-    skip.onclick = async () => { r.next = nextOccurrence(r, r.next); await dbPut('rec', r); renderAll(); toast(t('due_skipped', { d: short(r.next) })); };
-    // «Изменить» — поправить саму регулярную трату (новая цена аренды и т.п.), потом «Внести»
+    skip.onclick = async () => { const was = r.next; r.next = nextOccurrence(r, r.next); await dbPut('rec', r); renderAll(); toast(t('due_skipped', { d: short(r.next) }), t('undo'), async () => { r.next = was; await dbPut('rec', r); renderAll(); }); };
+    // "Изменить" — поправить саму регулярную трату (новая цена аренды и т.п.), потом "Внести"
     const edit = el('button', 'btn', esc(t('due_edit')));
     edit.onclick = () => openRecSheet(r);
     const pay = el('button', 'btn primary', esc(t('due_pay')));
     pay.onclick = () => openTxSheet(null, { amount: r.amount, currency: r.currency, categoryId: r.categoryId, note: r.name || '', date: r.next, recId: r.id });
-    const acts = el('div', 'due-acts');
-    acts.append(skip, edit, pay);
+    const acts = el('div', 'acts'); acts.append(skip, edit, pay);
     li.append(acts);
     ul.append(li);
   }
@@ -1080,22 +1214,22 @@ function unitText(r) {
 function renderRecList() {
   const ul = $('#rec-list');
   ul.innerHTML = '';
-  if (!S.rec.length) { ul.append(el('li', 'muted small', esc(t('rec_empty')))); return; }
   const cur = S.settings.viewCur;
   let monthly = 0;
+  if (!S.rec.length) ul.append(el('li', 'empty', `<b>${esc(t('rec_none_title'))}</b><span>${esc(t('rec_empty_long'))}</span>`));
   const sorted = [...S.rec].sort((a, b) => (b.active - a.active) || a.next.localeCompare(b.next));
   for (const r of sorted) {
     const c = catById(r.categoryId);
     if (r.active) monthly += recMonthly(r);
-    const status = r.active ? t('next', { d: short(r.next, r.next.slice(0, 4) !== todayStr().slice(0, 4)) }) : t('paused');
-    const li = el('li', r.active ? '' : 'archived', `
-      <span class="emo">${esc(c?.emoji || '🔁')}</span>
-      <span class="grow"><div class="t1">${esc(recName(r))}</div><div class="t2">${esc(unitText(r))} · ${esc(status)}${r.variable ? ' · ' + esc(t('varies')) : ''}</div></span>
+    const status = r.active ? t('next', { d: short(r.next, diffDays(todayStr(), r.next) > 330) }) : t('paused');
+    const li = tapRow(!r.active, `
+      <span class="station" style="--c:${color(c?.color)}">${esc(c?.emoji || '🏷️')}</span>
+      <span class="grow"><span class="t1">${esc(recName(r))}</span><span class="t2">${esc(unitText(r))} · ${esc(status)}${r.variable ? ' · ' + esc(t('varies')) : ''}</span></span>
       <span class="right">${r.variable ? '~' : ''}${esc(fmt(r.amount, r.currency))}</span>`);
-    li.onclick = () => openRecSheet(r);
+    li.firstChild.onclick = () => openRecSheet(r);
     ul.append(li);
   }
-  ul.append(el('li', 'tot', `<span class="grow">${esc(t('per_month'))}</span><span class="right">${esc(fmt(monthly, cur))}</span>`));
+  setTotal($('#rec-total'), fmt(monthly, cur, { dec: 0 }));
 }
 let recEdit = null, recCur = 'VND';
 function openRecSheet(r) {
@@ -1103,7 +1237,7 @@ function openRecSheet(r) {
   recCur = r?.currency || S.settings.inputCur;
   $('#rec-sheet-title').textContent = r ? t('rec_title') : t('rec_new');
   $('#rec-name').value = r ? recName(r) : '';
-  $('#rec-amount').value = r ? String(r.amount) : '';
+  $('#rec-amount').value = r ? groupAmount(r.amount) : '';
   segment($('#rec-cur'), curItems(), recCur, (v) => { recCur = v; });
   const sel = $('#rec-cat');
   sel.innerHTML = '';
@@ -1119,9 +1253,9 @@ function openRecSheet(r) {
 }
 async function saveRec() {
   const name = $('#rec-name').value.trim();
-  const amount = parseAmount($('#rec-amount').value);
-  if (!name) { $('#rec-name').focus(); return; }
-  if (!(amount > 0)) { $('#rec-amount').focus(); return; }
+  const amount = parseAmount($('#rec-amount').value, recCur);
+  if (!name) { invalid('#rec-name', t('need_name')); return; }
+  if (!(amount > 0)) { invalid('#rec-amount', t('need_amount')); return; }
   const next = $('#rec-next').value || todayStr();
   const r = recEdit ? { ...recEdit } : { id: uid() };
   const catId = $('#rec-cat').value;
@@ -1199,9 +1333,9 @@ function openSuggest() {
     const c = catById(s.categoryId);
     const li = el('li', '', `
       <input type="checkbox" data-i="${i}" class="pick" ${s.checked ? 'checked' : ''}>
-      <span class="emo">${esc(c?.emoji || '🔁')}</span>
-      <span class="grow"><div class="t1">${esc(s.name)}</div>
-        <div class="t2">${esc(t('sugg_times', { n: s.count, d: short(s.lastDate, true) }))}</div>
+      <span class="station" style="--c:${color(c?.color)}">${esc(c?.emoji || '🏷️')}</span>
+      <span class="grow"><span class="t1">${esc(s.name)}</span>
+        <span class="t2">${esc(t('sugg_times', { n: s.count, d: short(s.lastDate, true) }))}</span>
         <label class="var"><input type="checkbox" data-i="${i}" class="vary" ${s.variable ? 'checked' : ''}>${esc(t('varies'))}</label></span>
       <span class="right">${esc(fmt(s.amount, s.currency))}</span>`);
     ul.append(li);
@@ -1223,22 +1357,8 @@ async function confirmSuggest() {
   if (rules.length) toast(tn('sugg_added', rules.length));
 }
 
-/* ============================== Конвертер, курс, язык ============================== */
+/* ============================== Курс, язык ============================== */
 
-let convCur = 'VND';
-function renderConv() {
-  segment($('#conv-cur'), curItems(), convCur, (v) => { convCur = v; renderConv(); });
-  const v = parseAmount($('#conv-amount').value) || 0;
-  const out = $('#conv-out');
-  out.innerHTML = '';
-  for (const c of CUR_ORDER.filter((y) => y !== convCur)) {
-    out.append(el('div', '', `<span class="muted">${esc(t('cur_' + c))}</span><b>${esc(fmt(conv(v, convCur, c), c, { dec: CUR[c].dec }))}</b>`));
-  }
-  const r = S.settings.rates;
-  $('#conv-rates').textContent = `1 ₽ = ${fmt(r.VND / r.RUB, 'VND')} · 1 $ = ${fmt(r.VND, 'VND')} · ${ratesStatus()}`;
-  const steps = [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000];
-  $('#conv-cheat').innerHTML = steps.map((s) => `<tr><td>${esc(fmt(s, 'VND'))}</td><td>${esc(fmt(conv(s, 'VND', 'RUB'), 'RUB', { dec: 0 }))}</td><td>${esc(fmt(conv(s, 'VND', 'USD'), 'USD', { dec: s < 100000 ? 2 : 0 }))}</td></tr>`).join('');
-}
 function ratesStatus() {
   if (S.settings.ratesSource === 'api') return t('rates_api', { d: short(S.settings.ratesDate, true) });
   if (S.settings.ratesSource === 'manual') return t('rates_manual');
@@ -1412,8 +1532,8 @@ async function importMM(file) {
       const type = cols.type != null ? String(r[cols.type]).toLowerCase() : 'exp';
       if (!/exp|расх|^-/.test(type)) { skippedIncome++; continue; }
       const date = toYmd(r[cols.date]);
-      let amount = Math.abs(parseAmount(r[cols.amount ?? cols.mainAmount]));
       let currency = cols.currency != null ? String(r[cols.currency]).trim().toUpperCase() : '';
+      let amount = Math.abs(parseAmount(r[cols.amount ?? cols.mainAmount], currency));
       if ((!(amount > 0) || !CUR[currency]) && cols.defAmount != null) {
         // сумма в валюте операции не заполнена — берём сумму в основной валюте
         amount = Math.abs(parseAmount(r[cols.defAmount]));
@@ -1504,7 +1624,6 @@ function guessEmoji(name) {
 
 function renderAll() {
   renderMain();
-  renderConv();
   renderSettings();
   renderCatManage();
   renderRecList();
@@ -1515,11 +1634,14 @@ async function loadAll() {
 }
 function switchTab(name) {
   document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x.id === `tab-${name}`));
-  document.querySelectorAll('.tabbar button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tabbar [data-tab]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.tab === name);
+    if (b.dataset.tab === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
   window.scrollTo(0, 0);
   if (name === 'main') renderMain();
 }
-const add000 = (sel, after) => () => { const a = $(sel); a.value = (a.value || '') + '000'; after && after(); };
+const add000 = (sel, after) => () => { const a = $(sel); if (/[1-9]/.test(a.value)) { a.value = groupAmount(a.value + '000'); a.dispatchEvent(new Event('input')); } a.focus(); after && after(); };
 
 function bind() {
   $('#period-seg').addEventListener('click', (e) => {
@@ -1532,31 +1654,40 @@ function bind() {
   });
   $('#prev-period').onclick = () => { S.anchor = shiftAnchor(S.anchor, S.period, -1); rerender(); };
   $('#next-period').onclick = () => { S.anchor = shiftAnchor(S.anchor, S.period, 1); rerender(); };
-  $('#period-label').onclick = () => { S.anchor = todayStr(); rerender(); };
+  $('#to-current').onclick = () => { S.anchor = todayStr(); rerender(); };
   $('#range-from').onchange = (e) => { if (e.target.value) { S.from = e.target.value; if (S.to < S.from) S.to = S.from; rerender(); } };
   $('#range-to').onchange = (e) => { if (e.target.value) { S.to = e.target.value; if (S.from > S.to) S.from = S.to; rerender(); } };
-  $('#view-cur').onclick = async () => {
-    S.settings.viewCur = CUR_ORDER[(CUR_ORDER.indexOf(S.settings.viewCur) + 1) % CUR_ORDER.length];
-    await saveSettings(); rerender();
-  };
   $('#tx-fold-btn').onclick = () => toggleFold('tx');
-  $('#cat-fold-btn').onclick = () => toggleFold('cat');
   $('#clear-filter').onclick = () => { S.catFilter = null; rerender(); };
   $('#rec-toggle').onclick = async () => { S.settings.hideRec = !S.settings.hideRec; await saveSettings(); rerender(); };
-  $('#donut').addEventListener('click', () => { if (S.catFilter) { S.catFilter = null; rerender(); } });
+  // сумма из кольца ушла за шапку — показываем её в самой шапке
+  new IntersectionObserver(([e]) => $('#tab-main').classList.toggle('scrolled', !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: '-116px 0px 0px' }).observe($('#total'));
+  // шторка стоит над экранной клавиатурой: iOS не меняет высоту страницы, когда клавиатура открыта
+  const vv = window.visualViewport;
+  const fit = () => {
+    const root = document.documentElement;
+    const kb = Math.round(root.clientHeight - vv.height - vv.offsetTop);
+    const on = kb > 80 && vv.scale <= 1.01;
+    root.classList.toggle('kb', on);
+    root.style.setProperty('--kb', on ? `${kb}px` : '0px');
+    root.style.setProperty('--vh', on ? `${Math.round(vv.height)}px` : '100dvh');
+  };
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit(); }
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderMain, 150); });
 
+  $('#due-line').onclick = () => switchTab('rec');
   $('#fab').onclick = () => openTxSheet(null);
-  $('#backdrop').onclick = closeSheet;
-  document.querySelectorAll('.sheet-x').forEach((b) => (b.onclick = closeSheet));
+  $('#backdrop').onclick = dismissSheet;
+  document.querySelectorAll('.sheet-x').forEach((b) => (b.onclick = dismissSheet));
   document.querySelectorAll('.sheet').forEach(swipeToClose);
-  window.visualViewport?.addEventListener('resize', fitSheet);
-  window.visualViewport?.addEventListener('scroll', fitSheet);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
-  document.querySelectorAll('.tabbar button').forEach((b) => (b.onclick = () => switchTab(b.dataset.tab)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismissSheet(); });
+  document.querySelectorAll('.tabbar [data-tab]').forEach((b) => (b.onclick = () => switchTab(b.dataset.tab)));
 
   // шторка траты
-  $('#tx-amount').addEventListener('input', updateAmountHint);
+  $('#tx-amount').addEventListener('input', (e) => { regroup(e.target); updateAmountHint(); });
+  $('#rec-amount').addEventListener('input', (e) => regroup(e.target));
+  $('#tx-repeat').onchange = (e) => { txState.repeat = e.target.checked; updateRepeat(); };
+  $('#tx-rule').onclick = () => { const r = linkedRule(); if (r) openRecSheet(r); };
   $('#tx-amount').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#tx-amount').blur(); } });
   $('#tx-000').onclick = add000('#tx-amount', updateAmountHint);
   $('#tx-date-chips').addEventListener('click', (e) => { const d = e.target.closest('button')?.dataset.d; if (d != null) { txState.date = addDays(todayStr(), +d); updateTxDate(); } });
@@ -1577,11 +1708,9 @@ function bind() {
   $('#rec-000').onclick = add000('#rec-amount');
   $('#rec-suggest').onclick = openSuggest;
   $('#suggest-ok').onclick = confirmSuggest;
-  $('#suggest-cancel').onclick = closeSheet;
+  $('#suggest-cancel').onclick = dismissSheet;
 
-  // конвертер и курс
-  $('#conv-amount').addEventListener('input', renderConv);
-  $('#conv-000').onclick = add000('#conv-amount', renderConv);
+  // курс
   $('#refresh-rates').onclick = () => refreshRates(true);
   $('#rate-vnd').onchange = (e) => setManualRate('VND', e.target);
   $('#rate-rub').onchange = (e) => setManualRate('RUB', e.target);
@@ -1596,7 +1725,7 @@ function bind() {
   $('#import-mm').onclick = () => $('#file-mm').click();
   $('#file-mm').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importMM(f); };
   $('#import-ok').onclick = confirmImport;
-  $('#import-cancel').onclick = () => { pendingImport = null; closeSheet(); };
+  $('#import-cancel').onclick = dismissSheet;
   $('#wipe').onclick = async () => {
     if (!confirm(t('wipe1'))) return;
     if (!confirm(t('wipe2'))) return;

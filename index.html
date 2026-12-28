@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Expenses</title>
-  <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,134 +17,113 @@
 </head>
 <body>
   <!-- Тексты подставляются из словаря в app.js по атрибутам data-i18n (текст), data-i18n-ph (placeholder), data-i18n-aria (aria-label). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+      <symbol id="i-ring" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8M12 4v5a3 3 0 0 1 3 3h5a8 8 0 0 0-8-8Z"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.500 6H19m-3-3 3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H5m3 3-3-3 3-3"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/></symbol>
+    </defs>
+  </svg>
   <div id="app">
-    <!-- ===== Overview ===== -->
+    <!-- ===== Обзор ===== -->
     <main id="tab-main" class="tab active">
       <header class="topbar">
-        <div class="seg" id="period-seg" role="tablist" data-i18n-aria="period">
+        <div class="seg" id="period-seg" role="group" data-i18n-aria="period">
           <button data-p="day" data-i18n="p_day">Day</button>
           <button data-p="week" data-i18n="p_week">Week</button>
           <button data-p="month" data-i18n="p_month">Month</button>
           <button data-p="year" data-i18n="p_year">Year</button>
-          <button data-p="custom" data-i18n="p_custom">Range</button>
+          <button data-p="custom" data-i18n="p_custom">Dates</button>
         </div>
         <div class="period-nav">
-          <button class="icon-btn" id="prev-period" data-i18n-aria="prev_period">‹</button>
-          <button class="period-label" id="period-label"></button>
-          <button class="icon-btn" id="next-period" data-i18n-aria="next_period">›</button>
-          <button class="cur-chip" id="view-cur" data-i18n-aria="report_currency"></button>
+          <button class="icon-btn" id="prev-period" data-i18n-aria="prev_period"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <h1 class="period-label" id="period-label"></h1>
+          <button class="icon-btn" id="next-period" data-i18n-aria="next_period"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+          <span class="mini-total" id="mini-total" aria-hidden="true"></span>
+          <div class="seg cur-seg" id="view-cur" role="group" data-i18n-aria="report_currency"></div>
         </div>
         <div class="custom-range hidden" id="custom-range">
           <input type="date" id="range-from" data-i18n-aria="from">
-          <span>—</span>
+          <span aria-hidden="true">–</span>
           <input type="date" id="range-to" data-i18n-aria="to">
         </div>
       </header>
 
-      <section class="card due hidden" id="due-card">
-        <h2 data-i18n="due_title">Time to pay</h2>
-        <ul class="rows" id="due-list"></ul>
-      </section>
+      <button class="due-line hidden" id="due-line"><span></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
 
       <section class="card summary">
         <div class="donut-wrap">
           <svg id="donut" viewBox="0 0 200 200" role="img" data-i18n-aria="by_category"></svg>
-          <div class="donut-center" id="donut-center"></div>
+          <div class="donut-center">
+            <span class="lbl" id="total-lbl"></span>
+            <span class="total" id="total"></span>
+            <span class="alt" id="total-alt"></span>
+          </div>
         </div>
-        <div class="delta" id="total-delta"></div>
-        <button class="link small rec-toggle hidden" id="rec-toggle"></button>
+        <p class="total-sub" id="total-sub"></p>
+        <div class="summary-acts">
+          <button class="text-btn hidden" id="to-current" data-i18n="to_current">To current</button>
+          <button class="text-btn hidden" id="rec-toggle"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg><span></span></button>
+        </div>
       </section>
 
-
-      <section class="card">
-        <div class="card-head"><h2 id="tx-title"></h2></div>
-        <div class="fold" id="tx-fold"><div id="tx-list"></div></div>
-        <button class="fold-btn hidden" id="tx-fold-btn"></button>
-      </section>
-
-      <section class="card">
+      <section class="card" id="tx-card">
         <div class="card-head">
-          <h2 data-i18n="by_category">By category</h2>
-          <button class="link hidden" id="clear-filter" data-i18n="clear_filter">Clear filter</button>
+          <h2 id="tx-title"></h2>
+          <button class="text-btn hidden" id="clear-filter" data-i18n="clear_filter">Clear filter</button>
         </div>
-        <div class="fold" id="cat-fold"><ul class="cat-list" id="cat-list"></ul></div>
-        <button class="fold-btn hidden" id="cat-fold-btn"></button>
+        <div class="fold" id="tx-fold"><div id="tx-list"></div></div>
+        <button class="btn wide hidden" id="tx-fold-btn"></button>
+      </section>
+
+      <section class="card" id="cat-card">
+        <h2 data-i18n="by_category">By category</h2>
+        <ul class="cat-list" id="cat-list"></ul>
+        <button class="btn wide hidden" id="cat-more"></button>
       </section>
 
       <section class="card" id="bars-card">
-        <div class="card-head">
-          <h2 id="bars-title"></h2>
-          <span class="muted small" id="bars-info"></span>
-        </div>
+        <h2 id="bars-title"></h2>
+        <p class="muted small" id="bars-info"></p>
         <div id="bars"></div>
       </section>
-
-      <div class="fab-spacer"></div>
     </main>
 
-    <!-- ===== Converter ===== -->
-    <main id="tab-conv" class="tab">
-      <header class="page-head"><h1 data-i18n="converter">Converter</h1></header>
+    <!-- ===== Регулярные ===== -->
+    <main id="tab-rec" class="tab">
+      <header class="topbar"><h1 data-i18n="recurring">Recurring</h1></header>
       <section class="card">
-        <div class="conv-input">
-          <div class="amount-row">
-            <input id="conv-amount" inputmode="decimal" placeholder="0" autocomplete="off">
-            <button class="btn small" id="conv-000">000</button>
-          </div>
-          <div class="seg small" id="conv-cur"></div>
-        </div>
-        <div id="conv-out" class="conv-out"></div>
-        <p class="muted small" id="conv-rates"></p>
+        <p class="total" id="rec-total"></p>
+        <p class="muted small" data-i18n="per_month_long">a month on average</p>
       </section>
-      <section class="card">
-        <h2 data-i18n="cheat_sheet">Cheat sheet</h2>
-        <table class="cheat" id="conv-cheat"></table>
-      </section>
-    </main>
-
-    <!-- ===== More ===== -->
-    <main id="tab-more" class="tab">
-      <header class="page-head"><h1 data-i18n="more">More</h1></header>
-
-      <section class="card">
-        <h2 data-i18n="language">Language</h2>
-        <div class="seg small" id="lang-seg"></div>
+      <section class="card due hidden" id="due-card">
+        <h2 data-i18n="due_title">Time to pay</h2>
+        <ul class="rows due-list" id="due-list"></ul>
       </section>
 
       <section class="card">
-        <div class="card-head">
-          <h2 data-i18n="recurring">Recurring</h2>
-          <button class="link" id="add-rec" data-i18n="add">+ Add</button>
-        </div>
-        <p class="muted small" data-i18n="recurring_hint">Fixed amounts are added automatically on their day. For amounts that change (rent with utilities) the app reminds you and you enter the amount.</p>
         <ul class="rows" id="rec-list"></ul>
-        <button class="btn" id="rec-suggest" data-i18n="rec_find">Find recurring in history</button>
-      </section>
-
-      <section class="card">
-        <div class="card-head">
-          <h2 data-i18n="categories">Categories</h2>
-          <button class="link" id="add-cat" data-i18n="add">+ Add</button>
+        <div class="btn-row">
+          <button class="btn" id="add-rec"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Add</span></button>
+          <button class="btn" id="rec-suggest"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="rec_find">Find in history</span></button>
         </div>
-        <ul class="rows" id="cat-manage"></ul>
+        <p class="muted small" data-i18n="recurring_hint"></p>
       </section>
+    </main>
 
-      <section class="card">
-        <h2 data-i18n="currencies">Currencies and rates</h2>
-        <label class="field"><span data-i18n="default_input_cur">Default input currency</span>
-          <div class="seg small" id="default-cur"></div>
-        </label>
-        <div class="rates">
-          <label class="field">1 USD = ₫<input id="rate-vnd" inputmode="decimal"></label>
-          <label class="field">1 USD = ₽<input id="rate-rub" inputmode="decimal"></label>
-        </div>
-        <p class="muted small" id="rates-info"></p>
-        <button class="btn" id="refresh-rates" data-i18n="refresh_rates">Update rates</button>
-      </section>
+    <!-- ===== Ещё ===== -->
+    <main id="tab-more" class="tab">
+      <header class="topbar"><h1 data-i18n="more">More</h1></header>
 
       <section class="card">
         <h2 data-i18n="export_title">Export for analysis</h2>
-        <p class="muted small" data-i18n="export_hint">CSV with all expenses for the period. Send it to your Mac (AirDrop or Telegram) and put it into the exports folder.</p>
+        <p class="muted small" data-i18n="export_hint"></p>
         <div class="btn-col">
           <button class="btn primary" id="exp-14" data-i18n="exp_14">Last 14 days</button>
           <button class="btn" id="exp-period" data-i18n="exp_period">Period selected on Overview</button>
@@ -154,62 +133,91 @@
 
       <section class="card">
         <h2 data-i18n="backup_title">Backup and import</h2>
-        <p class="muted small" data-i18n="backup_hint">Data is stored only on this device. Make a backup at least once a month.</p>
+        <p class="muted small" data-i18n="backup_hint"></p>
+        <p class="small" id="storage-info"></p>
         <div class="btn-col">
-          <button class="btn" id="backup" data-i18n="backup_save">Save backup (JSON)</button>
+          <button class="btn" id="backup" data-i18n="backup_save">Save backup</button>
           <button class="btn" id="restore" data-i18n="backup_restore">Restore from backup</button>
-          <button class="btn" id="import-mm" data-i18n="import_mm">Import from Money Manager (Excel/CSV)</button>
+          <button class="btn" id="import-mm" data-i18n="import_mm">Import from Money Manager</button>
         </div>
         <input type="file" id="file-restore" accept=".json,application/json" hidden>
         <input type="file" id="file-mm" accept=".xls,.xlsx,.csv,.tsv,text/csv" hidden>
-        <p class="muted small" id="storage-info"></p>
       </section>
 
       <section class="card">
-        <button class="btn danger" id="wipe" data-i18n="wipe">Delete all data</button>
+        <details id="cats-details">
+          <summary><h2 id="cats-summary"></h2><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></summary>
+          <ul class="rows" id="cat-manage"></ul>
+          <button class="btn wide" id="add-cat"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Add</span></button>
+        </details>
       </section>
-      <div class="fab-spacer"></div>
+
+      <section class="card">
+        <h2 data-i18n="currencies">Currencies and rates</h2>
+        <div class="field"><span data-i18n="default_input_cur">Default input currency</span>
+          <div class="seg" id="default-cur" role="group" data-i18n-aria="default_input_cur"></div>
+        </div>
+        <div class="rates">
+          <label class="field"><span>1 $ = ₫</span><input id="rate-vnd" inputmode="decimal"></label>
+          <label class="field"><span>1 $ = ₽</span><input id="rate-rub" inputmode="decimal"></label>
+        </div>
+        <p class="muted small" id="rates-info"></p>
+        <button class="btn wide" id="refresh-rates" data-i18n="refresh_rates">Update rates</button>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="language">Language</h2>
+        <div class="seg" id="lang-seg" role="group" data-i18n-aria="language"></div>
+      </section>
+
+      <section class="card">
+        <button class="btn danger wide" id="wipe"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="wipe">Delete all data</span></button>
+      </section>
     </main>
 
-    <button class="fab" id="fab" data-i18n-aria="add_expense"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
-
     <nav class="tabbar">
-      <button data-tab="main" class="active"><span>◔</span><b data-i18n="overview">Overview</b></button>
-      <button data-tab="conv"><span>⇄</span><b data-i18n="converter">Converter</b></button>
-      <button data-tab="more"><span>⋯</span><b data-i18n="more">More</b></button>
+      <div class="tabbar-in">
+        <button data-tab="main" class="active"><svg class="ic" aria-hidden="true"><use href="#i-ring"/></svg><b data-i18n="overview">Overview</b></button>
+        <button data-tab="rec"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg><i class="badge hidden" id="due-badge"></i><b data-i18n="tab_rec">Recurring</b></button>
+        <button data-tab="more"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><b data-i18n="more">More</b></button>
+        <button class="add" id="fab" data-i18n-aria="add_expense"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><b data-i18n="add_short">Expense</b></button>
+      </div>
     </nav>
   </div>
 
   <!-- ===== Sheets ===== -->
   <div class="sheet-backdrop hidden" id="backdrop"></div>
 
-  <div class="sheet hidden" id="sheet-tx" role="dialog">
-    <div class="sheet-head"><div class="sheet-grip"></div><button type="button" class="sheet-x" data-i18n-aria="close">×</button></div>
+  <div class="sheet hidden" id="sheet-tx" role="dialog" aria-modal="true" aria-labelledby="tx-sheet-title" tabindex="-1">
+    <div class="sheet-head"><div class="sheet-grip"></div><h2 id="tx-sheet-title"></h2><button type="button" class="sheet-x" data-i18n-aria="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="amount-row">
-      <input id="tx-amount" inputmode="decimal" placeholder="0" autocomplete="off" data-i18n-aria="amount">
-      <button class="btn small" id="tx-000">000</button>
+      <input id="tx-amount" class="amount" inputmode="decimal" placeholder="0" autocomplete="off" data-i18n-aria="amount">
+      <button class="btn" id="tx-000">000</button>
     </div>
     <div class="amount-hint muted small" id="tx-amount-hint"></div>
-    <div class="seg small" id="tx-cur"></div>
+    <div class="seg" id="tx-cur" role="group" data-i18n-aria="currencies"></div>
+    <div class="cat-grid" id="tx-cats" role="group" data-i18n-aria="category"></div>
     <div class="row-wrap">
-      <div class="chips" id="tx-date-chips">
+      <div class="seg" id="tx-date-chips" role="group" data-i18n-aria="date">
         <button data-d="0" data-i18n="today">Today</button>
         <button data-d="-1" data-i18n="yesterday">Yesterday</button>
       </div>
       <input type="date" id="tx-date" data-i18n-aria="date">
     </div>
-    <input id="tx-note" data-i18n-ph="note_ph" placeholder="Comment (optional)" autocomplete="off">
-    <p class="muted small" id="tx-hint" data-i18n="tap_category">Pick a category, then Save</p>
-    <div class="cat-grid" id="tx-cats"></div>
+    <input id="tx-note" data-i18n-ph="note_ph" data-i18n-aria="note_ph" placeholder="Comment (optional)" autocomplete="off" enterkeyhint="done">
+    <label class="switch-row" id="tx-repeat-row">
+      <span><b data-i18n="repeat">Repeat every month</b><small class="muted hidden" id="tx-repeat-hint"></small></span>
+      <input type="checkbox" class="switch" id="tx-repeat">
+    </label>
+    <button type="button" class="switch-row hidden" id="tx-rule"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg><b id="tx-rule-text"></b><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></button>
     <div class="sheet-actions sticky-actions" id="tx-actions">
-      <button class="btn danger" id="tx-delete" data-i18n="delete">Delete</button>
+      <button class="btn square" id="tx-delete" data-i18n-aria="delete"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
       <button class="btn primary" id="tx-save">Save</button>
     </div>
   </div>
 
-  <div class="sheet hidden" id="sheet-cat" role="dialog">
-    <div class="sheet-head"><div class="sheet-grip"></div><button type="button" class="sheet-x" data-i18n-aria="close">×</button></div>
-    <h2 id="cat-sheet-title"></h2>
+  <div class="sheet hidden" id="sheet-cat" role="dialog" aria-modal="true" aria-labelledby="cat-sheet-title" tabindex="-1">
+    <div class="sheet-head"><div class="sheet-grip"></div><h2 id="cat-sheet-title"></h2><button type="button" class="sheet-x" data-i18n-aria="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="cat-edit-row">
       <input id="cat-emoji" class="emoji-input" maxlength="4" data-i18n-aria="icon">
       <input id="cat-name" data-i18n-ph="name" placeholder="Name" autocomplete="off">
@@ -219,19 +227,18 @@
       <button class="btn" id="cat-archive"></button>
       <button class="btn primary" id="cat-save" data-i18n="save">Save</button>
     </div>
-    <button class="btn danger ghost hidden" id="cat-delete" data-i18n="cat_delete">Delete category</button>
+    <button class="btn danger hidden" id="cat-delete" data-i18n="cat_delete">Delete category</button>
   </div>
 
-  <div class="sheet hidden" id="sheet-rec" role="dialog">
-    <div class="sheet-head"><div class="sheet-grip"></div><button type="button" class="sheet-x" data-i18n-aria="close">×</button></div>
-    <h2 id="rec-sheet-title"></h2>
+  <div class="sheet hidden" id="sheet-rec" role="dialog" aria-modal="true" aria-labelledby="rec-sheet-title" tabindex="-1">
+    <div class="sheet-head"><div class="sheet-grip"></div><h2 id="rec-sheet-title"></h2><button type="button" class="sheet-x" data-i18n-aria="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <input id="rec-name" data-i18n-ph="rec_name_ph" placeholder="Name (e.g. Rent)" autocomplete="off">
     <div class="amount-row">
       <input id="rec-amount" inputmode="decimal" data-i18n-ph="amount" placeholder="Amount" autocomplete="off">
-      <button class="btn small" id="rec-000">000</button>
+      <button class="btn" id="rec-000">000</button>
     </div>
-    <div class="seg small" id="rec-cur"></div>
-    <label class="check"><input type="checkbox" id="rec-variable"> <span data-i18n="rec_variable">Amount changes — remind me instead of adding</span></label>
+    <div class="seg" id="rec-cur"></div>
+    <label class="switch-row"><b data-i18n="rec_variable"></b><input type="checkbox" class="switch" id="rec-variable"></label>
     <label class="field"><span data-i18n="category">Category</span><select id="rec-cat"></select></label>
     <div class="rec-freq">
       <span data-i18n="every">Every</span>
@@ -243,16 +250,15 @@
       </select>
     </div>
     <label class="field"><span data-i18n="rec_next">Next payment</span><input type="date" id="rec-next"></label>
-    <label class="check"><input type="checkbox" id="rec-active" checked> <span data-i18n="active">Active</span></label>
-    <div class="sheet-actions">
-      <button class="btn danger" id="rec-delete" data-i18n="delete">Delete</button>
+    <label class="switch-row"><b data-i18n="active">Active</b><input type="checkbox" class="switch" id="rec-active" checked></label>
+    <div class="sheet-actions sticky-actions">
+      <button class="btn square" id="rec-delete" data-i18n-aria="delete"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
       <button class="btn primary" id="rec-save" data-i18n="save">Save</button>
     </div>
   </div>
 
-  <div class="sheet hidden" id="sheet-suggest" role="dialog">
-    <div class="sheet-head"><div class="sheet-grip"></div><button type="button" class="sheet-x" data-i18n-aria="close">×</button></div>
-    <h2 data-i18n="rec_found">Recurring payments found</h2>
+  <div class="sheet hidden" id="sheet-suggest" role="dialog" aria-modal="true" aria-labelledby="suggest-title" tabindex="-1">
+    <div class="sheet-head"><div class="sheet-grip"></div><h2 id="suggest-title" data-i18n="rec_found">Recurring payments found</h2><button type="button" class="sheet-x" data-i18n-aria="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <p class="muted small" data-i18n="rec_found_hint">Tick the ones that are still active. Amount and day can be changed later.</p>
     <ul class="rows suggest" id="suggest-list"></ul>
     <div class="sheet-actions">
@@ -261,9 +267,8 @@
     </div>
   </div>
 
-  <div class="sheet hidden" id="sheet-import" role="dialog">
-    <div class="sheet-head"><div class="sheet-grip"></div><button type="button" class="sheet-x" data-i18n-aria="close">×</button></div>
-    <h2 data-i18n="import_title">Import from Money Manager</h2>
+  <div class="sheet hidden" id="sheet-import" role="dialog" aria-modal="true" aria-labelledby="import-title" tabindex="-1">
+    <div class="sheet-head"><div class="sheet-grip"></div><h2 id="import-title" data-i18n="import_title">Import from Money Manager</h2><button type="button" class="sheet-x" data-i18n-aria="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div id="import-preview"></div>
     <div class="sheet-actions">
       <button class="btn" id="import-cancel" data-i18n="cancel">Cancel</button>
@@ -271,7 +276,7 @@
     </div>
   </div>
 
-  <div class="toast hidden" id="toast"><span id="toast-text"></span><button id="toast-action" class="link"></button></div>
+  <div class="toast hidden" id="toast" role="status"><span id="toast-text"></span><button id="toast-action"></button></div>
 
   <script src="app.js" type="module"></script>
 </body>
